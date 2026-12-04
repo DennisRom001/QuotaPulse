@@ -296,6 +296,7 @@ pub async fn set_launch_at_startup(enabled: bool, app: AppHandle) -> Result<bool
 
 #[tauri::command]
 pub async fn quit_app(app: AppHandle) -> Result<(), String> {
+    crate::claude_login::shutdown(&app);
     app.exit(0);
     Ok(())
 }

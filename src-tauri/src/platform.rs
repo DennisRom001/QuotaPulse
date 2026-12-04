@@ -1,6 +1,5 @@
 //! Per-OS knowledge in one place: where CLIs live, what their executables are
-//! called, how a process name compares, and how to open a terminal that runs
-//! an interactive login.
+//! called, which `PATH` a CLI needs, and how a process name compares.
 //!
 //! Every function here is **pure** and takes the target OS as a value
 //! ([`Os`]), so `cargo test` checks Windows, macOS and Linux behaviour on any
@@ -93,7 +92,7 @@ pub fn find_cli(base: &str) -> Option<PathBuf> {
 }
 
 #[cfg(any(not(target_os = "windows"), test))]
-/// `PATH` entries to prepend for a login shell started from a desktop app on
+/// `PATH` entries to prepend for a CLI started from a desktop app on
 /// macOS / Linux, so `#!/usr/bin/env node` shims find `node`.
 pub fn extended_path_entries(os: Os) -> &'static [&'static str] {
     match os {
@@ -143,79 +142,6 @@ pub fn proc_cmdline_name(cmdline: &[u8]) -> Option<String> {
     let s = String::from_utf8_lossy(argv0);
     let s = s.trim();
     (!s.is_empty()).then(|| s.to_string())
-}
-
-// ── Interactive login in a terminal ──────────────────────────────────────────
-
-#[cfg(any(not(target_os = "windows"), test))]
-/// Quote for POSIX `sh`: `'…'`, with embedded `'` as `'\''`.
-pub fn sh_quote(s: &str) -> String {
-    format!("'{}'", s.replace('\'', r"'\''"))
-}
-
-#[cfg(any(not(target_os = "windows"), test))]
-/// The `sh` script run inside the terminal on macOS / Linux: extend `PATH`,
-/// explain, run the login, then close on success or wait on failure.
-pub fn unix_login_script(os: Os, program: &Path, args: &[&str], intro: &str) -> String {
-    let path_prefix = extended_path_entries(os).join(":");
-    let cmd = std::iter::once(sh_quote(&program.display().to_string()))
-        .chain(args.iter().map(|a| sh_quote(a)))
-        .collect::<Vec<_>>()
-        .join(" ");
-    format!(
-        "export PATH=\"{path_prefix}:$PATH\"; printf '%s\\n\\n' {intro}; \
-         if {cmd}; then printf '\\n%s\\n' {done}; sleep 3; \
-         else printf '\\n%s\\n' {failed}; printf '%s' {press}; read -r _; fi",
-        intro = sh_quote(intro),
-        done = sh_quote("Sesion iniciada. Ya puedes volver a QuotaPulse; esta ventana se cerrara sola."),
-        failed = sh_quote("No se pudo iniciar sesion. Revisa el mensaje de arriba."),
-        press = sh_quote("Pulsa Enter para cerrar..."),
-    )
-}
-
-#[cfg(any(target_os = "macos", test))]
-/// Escape for an AppleScript string literal.
-fn applescript_string(s: &str) -> String {
-    format!("\"{}\"", s.replace('\\', "\\\\").replace('"', "\\\""))
-}
-
-#[cfg(any(target_os = "macos", test))]
-/// AppleScript that opens Terminal.app, runs `script` and brings it forward.
-/// `exit` lets Terminal close the window once the script ends (default
-/// profile: close if the shell exited cleanly).
-pub fn macos_osascript(script: &str) -> String {
-    format!(
-        "tell application \"Terminal\"\n  do script {}\n  activate\nend tell",
-        applescript_string(&format!("{script}; exit"))
-    )
-}
-
-#[cfg(any(target_os = "linux", test))]
-/// Linux terminal emulators, in order of preference.
-pub const LINUX_TERMINALS: &[&str] = &[
-    "x-terminal-emulator",
-    "gnome-terminal",
-    "konsole",
-    "xfce4-terminal",
-    "alacritty",
-    "kitty",
-    "xterm",
-];
-
-#[cfg(any(target_os = "linux", test))]
-/// Arguments that make `terminal` run `sh -c script` (each emulator spells
-/// "execute this" differently).
-pub fn linux_terminal_args(terminal: &str, script: &str) -> Vec<String> {
-    let run: Vec<String> = vec!["sh".into(), "-c".into(), script.into()];
-    let mut args: Vec<String> = match terminal {
-        "gnome-terminal" => vec!["--".into()],
-        "xfce4-terminal" => vec!["-x".into()],
-        "kitty" => Vec::new(),
-        // x-terminal-emulator, konsole, alacritty, xterm
-        _ => vec!["-e".into()],
-    };
-    args.extend(run);
-    args
 }
 
 #[cfg(test)]
@@ -288,53 +214,6 @@ mod tests {
         assert_eq!(proc_cmdline_name(b"/opt/Cursor/cursor\0--no-sandbox\0").as_deref(), Some("/opt/Cursor/cursor"));
         assert_eq!(proc_cmdline_name(b""), None);
         assert!(process_list_contains(["/tmp/.mount_Cursor/cursor"], "Cursor.exe"));
-    }
-
-    #[test]
-    fn sh_quote_survives_spaces_and_quotes() {
-        assert_eq!(sh_quote("/Users/A B/bin/claude"), "'/Users/A B/bin/claude'");
-        assert_eq!(sh_quote("it's"), r"'it'\''s'");
-    }
-
-    #[test]
-    fn unix_login_script_extends_path_and_closes_or_waits() {
-        for os in [Os::MacOs, Os::Linux] {
-            let s = unix_login_script(os, Path::new("/home/a b/.local/bin/claude"), &["auth", "login"], "Hola");
-            assert!(s.starts_with("export PATH=\"$HOME/.local/bin:$HOME/.npm-global/bin:"));
-            assert!(s.contains(":$PATH\";"));
-            assert!(s.contains("if '/home/a b/.local/bin/claude' 'auth' 'login'; then"));
-            assert!(s.contains("sleep 3") && s.contains("read -r _"));
-        }
-        let mac = unix_login_script(Os::MacOs, Path::new("/opt/homebrew/bin/codex"), &["login"], "x");
-        assert!(mac.contains("/opt/homebrew/bin") && mac.contains("'/opt/homebrew/bin/codex' 'login'"));
-        let linux = unix_login_script(Os::Linux, Path::new("/usr/bin/codex"), &["login"], "x");
-        assert!(!linux.contains("/opt/homebrew"));
-    }
-
-    #[test]
-    fn macos_applescript_escapes_the_script() {
-        let script = unix_login_script(Os::MacOs, Path::new("/Users/ana/.npm-global/bin/claude"), &["auth", "login"], "Hola \"x\"");
-        let osa = macos_osascript(&script);
-        assert!(osa.starts_with("tell application \"Terminal\"\n  do script \""));
-        assert!(osa.contains("activate") && osa.ends_with("end tell"));
-        assert!(osa.contains(r#"export PATH=\"$HOME"#), "inner quotes must be escaped");
-        assert!(osa.contains("; exit\""));
-        // Every double quote inside the literal is escaped: unescaped ones are
-        // only the delimiters of the two string literals.
-        let unescaped = osa.match_indices('"').filter(|(i, _)| *i == 0 || &osa[i - 1..*i] != "\\").count();
-        assert_eq!(unescaped, 4);
-    }
-
-    #[test]
-    fn linux_terminals_get_the_right_exec_flag() {
-        let s = "echo hi";
-        assert_eq!(linux_terminal_args("gnome-terminal", s), ["--", "sh", "-c", s]);
-        assert_eq!(linux_terminal_args("xfce4-terminal", s), ["-x", "sh", "-c", s]);
-        assert_eq!(linux_terminal_args("kitty", s), ["sh", "-c", s]);
-        for t in ["x-terminal-emulator", "konsole", "alacritty", "xterm"] {
-            assert_eq!(linux_terminal_args(t, s), ["-e", "sh", "-c", s], "{t}");
-        }
-        assert_eq!(LINUX_TERMINALS.len(), 7);
     }
 
     #[test]

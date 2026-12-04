@@ -401,6 +401,7 @@ pub fn run() {
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
+        .manage(claude_login::LoginState::default())
         .setup(|app| {
             #[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]
             {
@@ -498,8 +499,9 @@ pub fn run() {
             commands::get_per_provider_cadence,
             commands::set_tray_title_mode,
             commands::set_cursor_estimate,
-            claude_login::trigger_claude_login,
-            claude_login::trigger_codex_login,
+            claude_login::start_login,
+            claude_login::submit_login_code,
+            claude_login::cancel_login,
             capsule::get_capsule_enabled,
             capsule::set_capsule_enabled,
             capsule::capsule_toggle_main,

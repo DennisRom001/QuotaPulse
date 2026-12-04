@@ -26,7 +26,7 @@ QuotaPulse shows, in one small always-available window and in the Windows tray, 
 ## Operating Context
 
 - Runs on the developer's own Windows 11 machine, usually starting with Windows and living in the tray; the main window opens on demand.
-- Depends on CLIs being installed and signed in: Claude Code (`claude auth login`), Codex CLI (`codex login`), Gemini CLI / Antigravity, Cursor. When a session is missing or expired, the app says so and offers the way back (e.g. a one-click Claude sign-in that opens a terminal).
+- Depends on CLIs being installed and signed in: Claude Code (`claude auth login`), Codex CLI (`codex login`), Gemini CLI / Antigravity, Cursor. When a session is missing or expired, the app says so and offers the way back (e.g. a one-click in-app sign-in for Claude and Codex, with no terminal window).
 - Optional local LiteLLM proxy on 127.0.0.1:4000, auto-started by the app with a per-install key.
 - Distributed through GitHub Releases (NSIS/MSI) with a signed auto-updater. The maintainer's own machine runs Smart App Control, so local native builds are not runnable; builds and releases happen in GitHub Actions.
 

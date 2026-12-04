@@ -24,8 +24,8 @@ QuotaPulse es una aplicación de escritorio ligera (Tauri 2 + Rust + React) que 
 ## Características
 
 - **Cuotas en vivo**
-  - **Claude Code**: ventanas de 5 horas y 7 días desde `api.anthropic.com`, con el login de Claude Code (`~/.claude/.credentials.json`, almacén de credenciales del sistema o `CLAUDE_CODE_OAUTH_TOKEN`). El porcentaje se muestra tal como lo devuelve la API. Si la sesión caduca, el botón **«Iniciar sesión en Claude»** abre una terminal con `claude auth login`.
-  - **ChatGPT / Codex CLI**: uso de sesión y semanal desde `chatgpt.com`, con el login de `codex login`; el botón **«Iniciar sesión en Codex»** lo abre en una terminal.
+  - **Claude Code**: ventanas de 5 horas y 7 días desde `api.anthropic.com`, con el login de Claude Code (`~/.claude/.credentials.json`, almacén de credenciales del sistema o `CLAUDE_CODE_OAUTH_TOKEN`). El porcentaje se muestra tal como lo devuelve la API. Si la sesión caduca, el botón **«Iniciar sesión en Claude»** ejecuta `claude auth login` en segundo plano, sin terminal: pegas en un pequeño diálogo de la app el código que muestra el navegador.
+  - **ChatGPT / Codex CLI**: uso de sesión y semanal desde `chatgpt.com`, con el login de `codex login`; el botón **«Iniciar sesión en Codex»** lo ejecuta en segundo plano y el diálogo se cierra solo cuando terminas en el navegador.
   - **Gemini**: cascada de fuentes — Antigravity (servidor local, LIVE) → cuota de Gemini CLI (Google Code Assist) → API key de Google AI Studio (ACTIVE) → app de escritorio de Gemini (ACTIVE). Puedes elegir la fuente desde la tarjeta.
   - **Cursor**: uso del plan desde `cursor.com` cuando la sesión del editor es legible; si no, actividad local (prompts y modelo) y una estimación calibrada, siempre marcada con `~`.
   - **LiteLLM Proxy**: si tienes un proxy LiteLLM local, sus métricas (tokens, gasto y presupuestos por proveedor) tienen prioridad y se marcan como `LIVE — LITELLM`.

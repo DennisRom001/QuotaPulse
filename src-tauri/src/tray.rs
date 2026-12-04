@@ -393,7 +393,10 @@ pub fn setup_tray(app: &tauri::App) -> tauri::Result<()> {
         .menu(&tray_menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| match event.id.as_ref() {
-            "quit" => app.exit(0),
+            "quit" => {
+                crate::claude_login::shutdown(app);
+                app.exit(0)
+            }
             "refresh-all" => spawn_refresh_all(app),
             "show-hide" => toggle_main_window(app),
             _ => {}

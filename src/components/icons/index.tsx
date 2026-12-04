@@ -252,3 +252,21 @@ export const Alert = make(
     <Dot cx={8} cy={11.25} r={0.8} />
   </>,
 );
+
+export const Close = make('Close', <path d="M4 4l8 8M12 4l-8 8" />);
+
+export const Clipboard = make(
+  'Clipboard',
+  <>
+    <path d="M5.5 3H4.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1h-1" />
+    <path d="M6 2h4v2H6z" />
+  </>,
+);
+
+export const Copy = make(
+  'Copy',
+  <>
+    <path d="M5.5 5.5h7v8h-7z" />
+    <path d="M3.5 10.5v-8h7" />
+  </>,
+);

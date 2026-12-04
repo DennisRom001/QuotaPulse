@@ -50,7 +50,7 @@ If you use several AI coding tools at once, you have probably been cut off mid-t
 - **Threshold alerts and limit forecasts.** Desktop notifications when a quota crosses your thresholds, plus an estimate of when it will run out.
 - **Budgets and history.** Estimated tokens and cost from the local logs of Claude Code, Codex CLI and Gemini CLI, kept for up to 90 days, with project, session and provider-comparison views.
 - **Export.** CSV, JSON, or an HTML report ready for *Print to PDF*.
-- **Desktop citizen.** Tray / menu-bar icon, start at login, one-click sign-in for Claude Code and Codex CLI (opens `claude auth login` / `codex login` in a terminal: a console on Windows, Terminal.app on macOS, your terminal emulator on Linux) and signed automatic updates.
+- **Desktop citizen.** Tray / menu-bar icon, start at login, one-click sign-in for Claude Code and Codex CLI inside the app (it runs `claude auth login` / `codex login` in the background, with no terminal window; for Claude you paste the code the browser shows into a small dialog) and signed automatic updates.
 - **Interface language:** the UI is currently in Spanish.
 
 ## Privacy & security

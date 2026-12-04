@@ -1,9 +1,9 @@
 import { useVisibleInterval } from '@/hooks/usePageVisible';
 import { useState } from 'react';
-import { invoke } from '@tauri-apps/api/core';
 import { LogIn } from '@/components/icons';
 import { isTauriRuntime } from '@/utils/runtime';
 import ProviderLogo from '@/components/providers/ProviderLogo';
+import LoginDialog, { LoginProvider } from '@/components/providers/LoginDialog';
 import { formatRemaining } from '@/components/meters/ResetCountdown';
 import { forecastFor, isLimitImminent } from '@/components/meters/LimitEta';
 import {
@@ -100,46 +100,33 @@ type OverviewCardProps = {
   onClick: () => void;
 };
 
-type LoginCommand = 'trigger_claude_login' | 'trigger_codex_login';
-
 /**
- * One-click sign-in: opens a terminal running the CLI's own login
- * (`claude auth login` / `codex login`) on Windows, macOS or Linux. The card
- * goes back to live quota on its own once the CLI writes its credentials
- * (the backend watches that file), which also hides this button.
+ * One-click sign-in for a CLI with no live session: opens the in-app dialog
+ * (see LoginDialog), which runs the CLI's own login in the background. The
+ * card goes back to live quota once the CLI writes its credentials, which
+ * also hides this button.
  */
-const LoginButton = ({ command, label }: { command: LoginCommand; label: string }) => {
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<string>();
-  const run = async (event: React.MouseEvent) => {
-    event.stopPropagation();
-    if (!isTauriRuntime()) return;
-    setBusy(true);
-    setMessage(undefined);
-    try {
-      await invoke(command);
-      setMessage('Terminal abierta: completa el inicio de sesión allí.');
-    } catch (e) {
-      setMessage(String(e));
-    } finally {
-      // Keep the spinner briefly so a double click doesn't open two terminals.
-      window.setTimeout(() => setBusy(false), 2500);
-    }
-  };
-  return (
-    <span className="qp-hint-action">
-      <button type="button" className="qp-hint-btn" onClick={run} onKeyDown={(e) => e.stopPropagation()} disabled={busy}>
-        <LogIn size={12} className={busy ? 'spin-icon' : undefined} />
-        {busy ? 'Abriendo terminal…' : label}
-      </button>
-      {message && <span className="qp-hint-msg">{message}</span>}
-    </span>
-  );
-};
+const LoginButton = ({ label, onOpen }: { label: string; onOpen: () => void }) => (
+  <span className="qp-hint-action">
+    <button
+      type="button"
+      className="qp-hint-btn"
+      onClick={(event) => {
+        event.stopPropagation();
+        if (isTauriRuntime()) onOpen();
+      }}
+      onKeyDown={(e) => e.stopPropagation()}
+    >
+      <LogIn size={12} />
+      {label}
+    </button>
+  </span>
+);
 
 const OverviewCard = ({ provider, snapshot, status, onClick }: OverviewCardProps) => {
   const meta = providerMeta[provider];
   const now = useNow();
+  const [loginOpen, setLoginOpen] = useState<LoginProvider>();
   const geminiSource = useSettingsStore((s) => s.geminiSource);
   const setGeminiSource = useSettingsStore((s) => s.setGeminiSource);
   // Gemini can be viewed per source (Antigravity / Gemini CLI / API key /
@@ -234,13 +221,15 @@ const OverviewCard = ({ provider, snapshot, status, onClick }: OverviewCardProps
           {hint}
           {/* Only when the CLI has no live session (the hint comes from the backend). */}
           {provider === 'claude' && snapshot?.hint && snapshot.source === 'local_log' && (
-            <LoginButton command="trigger_claude_login" label="Iniciar sesión en Claude" />
+            <LoginButton label="Iniciar sesión en Claude" onOpen={() => setLoginOpen('claude')} />
           )}
           {provider === 'codex' && snapshot?.hint && snapshot.source === 'local_log' && (
-            <LoginButton command="trigger_codex_login" label="Iniciar sesión en Codex" />
+            <LoginButton label="Iniciar sesión en Codex" onOpen={() => setLoginOpen('codex')} />
           )}
         </span>
       )}
+      {/* Card level, so it survives the hint disappearing on success. */}
+      {loginOpen && <LoginDialog provider={loginOpen} onClose={() => setLoginOpen(undefined)} />}
 
       <div className="qp-pcard-foot">
         <span className="qp-status" style={{ color: access.color }} title={access.label}>

@@ -120,9 +120,9 @@ el workflow los activa con `--config src-tauri/tauri.release.conf.json`.
 cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
-La lógica que depende del sistema (rutas de las CLI, nombres de proceso, comandos de
-terminal para el login, posición de la cápsula) está en funciones puras de
-`src-tauri/src/platform.rs` y `capsule.rs` que reciben el sistema como parámetro, así
+La lógica que depende del sistema (rutas de las CLI, nombres de proceso, `PATH` y
+lectura de la salida del login, posición de la cápsula) está en funciones puras de
+`src-tauri/src/platform.rs`, `claude_login.rs` y `capsule.rs` que reciben el sistema como parámetro, así
 que estos tests comprueban Windows, macOS y Linux desde cualquier equipo. El workflow
 `ci.yml` ejecuta además `cargo test` y `cargo clippy` en `windows-latest`, `macos-latest`
 y `ubuntu-22.04` en cada push y PR, para compilar de verdad el código de cada plataforma.
