@@ -111,6 +111,11 @@ un `latest.json` a medias. Las copias instaladas la
 detectan al arrancar (si "update checks" está activo en Ajustes) o desde
 *About → Check for updates*. GitHub Actions es gratuito en repositorios públicos.
 
+**Pre-releases:** con una versión con sufijo (por ejemplo `1.5.1-rc.1` en los mismos archivos
+y la etiqueta `v1.5.1-rc.1`) el workflow publica una *pre-release* que nunca se marca como
+«latest», así que el actualizador no la ofrece: se instala a mano para probarla. El `.msi`
+recibe una versión numérica (`1.5.1.1`) porque Windows Installer no admite sufijos.
+
 Las builds locales no generan artefactos de actualización (no necesitan la clave);
 el workflow los activa con `--config src-tauri/tauri.release.conf.json`.
 

@@ -2,6 +2,10 @@
 #
 #   git tag v1.5.0 && git push origin v1.5.0
 #
+# A tag with a pre-release suffix (v1.5.1-rc.1) is published as a GitHub
+# pre-release that is never marked "latest", so installed copies (which read
+# releases/latest/download/latest.json) are not offered it.
+#
 # The tag must match "version" in src-tauri/tauri.conf.json (and package.json /
 # Cargo.toml). Three jobs, all free on public repositories:
 #
@@ -38,6 +42,7 @@ jobs:
     runs-on: ubuntu-22.04
     outputs:
       release_id: ${{ steps.draft.outputs.release_id }}
+      prerelease: ${{ steps.draft.outputs.prerelease }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -78,14 +83,22 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
+          # v1.5.1-rc.1, v2.0.0-beta.2… → pre-release.
+          if [[ "$TAG" == *-* ]]; then
+            prerelease=true
+            body="Pre-release of QuotaPulse $TAG for testing, with installers for Windows, macOS and Linux. Install it by hand; automatic updates only offer official releases."
+          else
+            prerelease=false
+            body="Installers for QuotaPulse $TAG on Windows, macOS and Linux. Existing installations update themselves (Settings → About → check for updates)."
+          fi
           # Take the id straight from the create response. Looking the draft
           # up afterwards in the release list by tag_name is not reliable (the
           # v1.5.0 run created the draft but the lookup came back empty).
           id=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" \
             -f tag_name="$TAG" \
             -f name="QuotaPulse $TAG" \
-            -f body="Installers for QuotaPulse $TAG on Windows, macOS and Linux. Existing installations update themselves (Settings → About → check for updates)." \
-            -F draft=true -F prerelease=false \
+            -f body="$body" \
+            -F draft=true -F prerelease="$prerelease" \
             --jq '.id')
           if [ -z "$id" ]; then
             echo "::error::GitHub did not return a release id for $TAG"
@@ -93,6 +106,7 @@ jobs:
           fi
           echo "Draft release $id for $TAG"
           echo "release_id=$id" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
 
   build:
     needs: create-release
@@ -142,6 +156,22 @@ jobs:
       - name: Install JS dependencies (includes the Tauri CLI)
         run: npm ci
 
+      - name: Numeric MSI version for pre-releases
+        # Windows Installer only takes numeric versions: 1.5.1-rc.1 → 1.5.1.1.
+        # The .exe, .app, AppImage and .deb keep the full version.
+        if: runner.os == 'Windows' && needs.create-release.outputs.prerelease == 'true'
+        shell: pwsh
+        run: |
+          $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ($version -notmatch '^(\d+\.\d+\.\d+)-[A-Za-z.]*?(\d+)$') {
+            Write-Error "Cannot derive an MSI version from $version (expected e.g. 1.5.1-rc.1)"
+            exit 1
+          }
+          $msi = "$($Matches[1]).$($Matches[2])"
+          Write-Host "MSI version $msi for $version"
+          @{ bundle = @{ windows = @{ wix = @{ version = $msi } } } } | ConvertTo-Json -Depth 5 | Set-Content src-tauri/tauri.msi-version.conf.json -Encoding utf8
+          "QP_EXTRA_ARGS=--config src-tauri/tauri.msi-version.conf.json" >> $env:GITHUB_ENV
+
       - name: Build, sign and upload to the draft release
         uses: tauri-apps/tauri-action@v0
         env:
@@ -155,7 +185,7 @@ jobs:
           includeUpdaterJson: true
           # tauri.release.conf.json turns on updater artifacts (signed bundles
           # + latest.json) for release builds only.
-          args: ${{ matrix.args }}
+          args: ${{ matrix.args }} ${{ env.QP_EXTRA_ARGS }}
 
   publish:
     needs: [create-release, build]
@@ -164,6 +194,9 @@ jobs:
       - name: Publish the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PRERELEASE: ${{ needs.create-release.outputs.prerelease }}
         run: |
+          # Only official releases become "latest" (what the updater reads).
+          if [ "$PRERELEASE" = "true" ]; then latest=false; else latest=true; fi
           gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/${{ needs.create-release.outputs.release_id }}" \
-            -F draft=false -F prerelease=false -f make_latest=true
+            -F draft=false -F prerelease="$PRERELEASE" -f make_latest="$latest"
