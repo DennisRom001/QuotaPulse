@@ -9,7 +9,7 @@
 //! * `login:started`    — the CLI is running;
 //! * `login:url`        — the sign-in URL it printed (in case the browser did
 //!                        not open by itself);
-//! * `login:needs-code` — Claude may ask for the code shown by the browser
+//! * `login:needs-code` — Claude may fall back to a code shown by the browser
 //!                        (also re-sent with `error` after an invalid code);
 //! * `login:success` / `login:error` — the CLI exited.
 //!
@@ -18,11 +18,13 @@
 //! finishes the sign-in once the browser returns.
 //!
 //! What the CLIs do with piped stdio (checked against Claude Code 2.1 and
-//! Codex CLI 0.172): without a terminal, `claude auth login` uses the manual
-//! flow (the browser shows a code), reads `code#state` lines from stdin, says
-//! "Invalid code…" and keeps waiting on a malformed one, exits 1 with "Login
-//! failed: That code wasn't accepted…" on a rejected one, and prints "Login
-//! successful." and exits 0 on success. `codex login` prints the URL, waits
+//! Codex CLI 0.172, end to end on Windows with v1.5.1-rc.1): authorising in
+//! the browser normally completes `claude auth login` on its own through the
+//! redirect, with no code to paste. As a fallback it also reads `code#state`
+//! lines from stdin whether or not it is a terminal: it says "Invalid code…"
+//! and keeps waiting on a malformed one, exits 1 with "Login failed: That code
+//! wasn't accepted…" on a rejected one, and prints "Login successful." and
+//! exits 0 on success. `codex login` prints the URL, waits
 //! for the browser on its local callback server and exits 0.
 
 use std::io::{BufRead, BufReader, Read, Write};

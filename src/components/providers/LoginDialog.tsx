@@ -26,8 +26,9 @@ const stop = (event: SyntheticEvent) => event.stopPropagation();
 
 /**
  * In-app sign-in. The backend runs the CLI's own login (`claude auth login`,
- * `codex login`) with no console window; this dialog only relays the code the
- * browser shows and reports progress from the `login:*` events. The CLI writes
+ * `codex login`) with no console window. Normally the CLI's local redirect
+ * finishes the sign-in on its own; the manual code field is a folded fallback
+ * for setups where that redirect fails. Progress comes from `login:*` events. The CLI writes
  * its own credentials: QuotaPulse never sees a token.
  */
 const LoginDialog = ({ provider, onClose }: { provider: LoginProvider; onClose: () => void }) => {
@@ -47,6 +48,9 @@ const LoginDialog = ({ provider, onClose }: { provider: LoginProvider; onClose: 
   const [codeError, setCodeError] = useState<string>();
   const [failure, setFailure] = useState<string>();
   const [notice, setNotice] = useState<string>();
+  // The manual code is a fallback (the CLI's local redirect normally finishes
+  // the sign-in on its own), so its form starts folded.
+  const [manualOpen, setManualOpen] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -64,6 +68,7 @@ const LoginDialog = ({ provider, onClose }: { provider: LoginProvider; onClose: 
     setCodeError(undefined);
     setFailure(undefined);
     setNotice(undefined);
+    setManualOpen(false);
 
     // Events of this provider; once the session id is known, only that one.
     const mine = (p: LoginEventPayload) =>
@@ -83,6 +88,7 @@ const LoginDialog = ({ provider, onClose }: { provider: LoginProvider; onClose: 
         if (p.url) setUrl(p.url);
         setPhase('waiting');
         if (p.message) {
+          setManualOpen(true);
           setCodeError(p.message);
           requestAnimationFrame(() => inputRef.current?.select());
         }
@@ -131,8 +137,8 @@ const LoginDialog = ({ provider, onClose }: { provider: LoginProvider; onClose: 
   }, [provider, attempt, refreshProvider]);
 
   useEffect(() => {
-    if (phase === 'waiting' && acceptsCode) inputRef.current?.focus();
-  }, [phase, acceptsCode]);
+    if (phase === 'waiting' && acceptsCode && manualOpen) inputRef.current?.focus();
+  }, [phase, acceptsCode, manualOpen]);
 
   const close = useCallback(() => {
     dialogRef.current?.close();
@@ -220,54 +226,74 @@ const LoginDialog = ({ provider, onClose }: { provider: LoginProvider; onClose: 
       )}
 
       {running && acceptsCode && (
-        <form onSubmit={submit} noValidate>
-          <label className="qp-login-lead" htmlFor="qp-login-code">
-            Se abrió el navegador para iniciar sesión. Copia el código de autenticación y pégalo aquí:
-          </label>
-          <input
-            ref={inputRef}
-            id="qp-login-code"
-            className="qp-login-input"
-            type="text"
-            value={code}
-            onChange={(event) => {
-              setCode(event.target.value);
-              if (codeError) setCodeError(undefined);
-            }}
-            placeholder="Pega aquí el código"
-            autoComplete="off"
-            autoCorrect="off"
-            autoCapitalize="off"
-            spellCheck={false}
-            disabled={busy}
-            aria-invalid={codeError ? true : undefined}
-            aria-describedby={codeError ? 'qp-login-code-error' : undefined}
-          />
-          {codeError && (
-            <p id="qp-login-code-error" className="qp-login-error" role="alert">
-              {codeError}
-            </p>
-          )}
-          <div className="qp-login-actions is-stacked">
-            <button type="button" className="qp-btn" onClick={paste} disabled={busy}>
-              <Clipboard size={13} />
-              Pegar desde portapapeles
-            </button>
-            <button type="submit" className="qp-btn qp-btn-accent" disabled={busy || !code.trim()}>
-              {busy ? (
-                <>
-                  <Refresh size={12} className="spin-icon" />
-                  Verificando sesión…
-                </>
-              ) : (
-                'Confirmar código'
-              )}
-            </button>
-          </div>
-          <p className="qp-login-note">
-            Si el navegador confirma el acceso por sí solo, esta ventana se cerrará sola.
+        <>
+          <p className="qp-login-lead">
+            Completa el acceso en el navegador; esta ventana se cerrará sola al terminar.
           </p>
-        </form>
+          <p className="qp-login-status" role="status">
+            <Refresh size={12} className="spin-icon" />
+            {busy ? 'Verificando sesión…' : 'Esperando al navegador…'}
+          </p>
+          <details
+            className="qp-login-manual"
+            open={manualOpen}
+            onToggle={(event) => setManualOpen(event.currentTarget.open)}
+          >
+            <summary>¿El navegador te mostró un código manual?</summary>
+            <form onSubmit={submit} noValidate>
+              <label className="qp-login-lead" htmlFor="qp-login-code">
+                Cópialo entero (incluida la parte tras «#») y pégalo aquí:
+              </label>
+              <input
+                ref={inputRef}
+                id="qp-login-code"
+                className="qp-login-input"
+                type="text"
+                value={code}
+                onChange={(event) => {
+                  setCode(event.target.value);
+                  if (codeError) setCodeError(undefined);
+                }}
+                placeholder="codigo#estado"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                disabled={busy}
+                aria-invalid={codeError ? true : undefined}
+                aria-describedby={codeError ? 'qp-login-code-error' : undefined}
+              />
+              {codeError && (
+                <p id="qp-login-code-error" className="qp-login-error" role="alert">
+                  {codeError}
+                </p>
+              )}
+              <div className="qp-login-actions is-stacked">
+                <button type="button" className="qp-btn" onClick={paste} disabled={busy}>
+                  <Clipboard size={13} />
+                  Pegar desde portapapeles
+                </button>
+                <button type="submit" className="qp-btn qp-btn-accent" disabled={busy || !code.trim()}>
+                  {busy ? (
+                    <>
+                      <Refresh size={12} className="spin-icon" />
+                      Verificando sesión…
+                    </>
+                  ) : (
+                    'Confirmar código'
+                  )}
+                </button>
+              </div>
+            </form>
+          </details>
+          {!manualOpen && (
+            <div className="qp-login-actions">
+              <button type="button" className="qp-btn" onClick={close}>
+                Cancelar
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       {running && !acceptsCode && (

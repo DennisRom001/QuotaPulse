@@ -1630,3 +1630,59 @@ html[data-theme='dark'] .abt-logo {
 html[data-theme='dark'] .qp-login::backdrop {
   background: rgb(0 0 0 / 0.55);
 }
+
+/* Manual-code fallback, folded under a quiet disclosure. */
+.qp-login-manual {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--qp-border);
+}
+
+.qp-login-manual > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--qp-text-2);
+  cursor: pointer;
+  list-style: none;
+}
+
+.qp-login-manual > summary::-webkit-details-marker {
+  display: none;
+}
+
+.qp-login-manual > summary::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+
+.qp-login-manual[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.qp-login-manual > summary:hover {
+  color: var(--qp-text);
+}
+
+.qp-login-manual > summary:focus-visible {
+  outline: 2px solid var(--qp-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.qp-login-manual form {
+  margin-top: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qp-login-manual > summary::before {
+    transition: none;
+  }
+}
