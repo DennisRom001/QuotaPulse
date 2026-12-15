@@ -403,15 +403,14 @@ pub fn shutdown(app: &AppHandle) {
 
 // ── Process plumbing ─────────────────────────────────────────────────────────
 
-fn spawn_cli(target: &LoginTarget, program: &Path) -> std::io::Result<Child> {
+/// A CLI command that runs in the background: no console window, plain-text
+/// output, the home folder as working directory and, on macOS / Linux, its own
+/// process group and a `PATH` that finds `node`. Shared by the sign-in and by
+/// the session renewal (`providers::claude::renew`).
+pub(crate) fn background_command(program: &Path) -> Command {
     let mut cmd = Command::new(program);
-    cmd.args(target.args)
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        // Plain text output: fewer escape sequences to strip.
-        .env("NO_COLOR", "1")
-        .env("FORCE_COLOR", "0");
+    // Plain text output: fewer escape sequences to strip.
+    cmd.env("NO_COLOR", "1").env("FORCE_COLOR", "0");
     if let Some(home) = dirs::home_dir() {
         cmd.current_dir(home);
     }
@@ -421,9 +420,6 @@ fn spawn_cli(target: &LoginTarget, program: &Path) -> std::io::Result<Child> {
         use std::os::windows::process::CommandExt;
         const CREATE_NO_WINDOW: u32 = 0x0800_0000;
         cmd.creation_flags(CREATE_NO_WINDOW);
-        // QuotaPulse is the foreground app (the user just clicked its button);
-        // hand that right on so the browser the CLI opens comes to the front.
-        allow_foreground();
     }
 
     #[cfg(unix)]
@@ -437,6 +433,24 @@ fn spawn_cli(target: &LoginTarget, program: &Path) -> std::io::Result<Child> {
         );
     }
 
+    cmd
+}
+
+/// Path to the `claude` CLI (the native binary behind an npm shim when present).
+pub(crate) fn claude_program() -> Option<PathBuf> {
+    find(&CLAUDE)
+}
+
+fn spawn_cli(target: &LoginTarget, program: &Path) -> std::io::Result<Child> {
+    let mut cmd = background_command(program);
+    cmd.args(target.args)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+    // QuotaPulse is the foreground app (the user just clicked its button);
+    // hand that right on so the browser the CLI opens comes to the front.
+    #[cfg(target_os = "windows")]
+    allow_foreground();
     cmd.spawn()
 }
 

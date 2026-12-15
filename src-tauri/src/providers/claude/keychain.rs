@@ -11,8 +11,9 @@
 //!
 //! When several exist, the first one that is not expired wins; if all are
 //! expired the most recent is returned so the UI can say "auth expired".
-//! Tokens are never written back or refreshed, and are only sent to
-//! api.anthropic.com.
+//! QuotaPulse never writes or refreshes these tokens itself and only sends
+//! them to api.anthropic.com. When the short-lived access token is about to
+//! expire it asks Claude Code to renew it (see `renew.rs`).
 
 use std::path::PathBuf;
 
@@ -26,8 +27,12 @@ const KEYCHAIN_SERVICE: &str = "Claude Code-credentials";
 pub struct ClaudeCreds {
     pub access_token: String,
     pub has_refresh_token: bool,
-    /// Unix seconds.
+    /// When the access token expires (unix seconds; about 8 h after issue).
     pub expires_at: Option<u64>,
+    /// When the sign-in itself ends (unix seconds): the refresh token's
+    /// expiry, set at login by Anthropic / the organisation. Renewing the
+    /// access token never moves it.
+    pub refresh_expires_at: Option<u64>,
     pub source_path: String,
     /// `subscriptionType` saved by Claude Code (e.g. "pro", "max").
     pub subscription: Option<String>,
@@ -36,6 +41,11 @@ pub struct ClaudeCreds {
 impl ClaudeCreds {
     pub fn is_expired(&self) -> bool {
         self.expires_at.is_some_and(|exp| exp <= now_unix() + 30)
+    }
+
+    /// Whether Claude Code should renew this login now (see `renew`).
+    pub fn needs_renewal(&self) -> bool {
+        super::renew::should_renew(self.has_refresh_token, self.expires_at, self.refresh_expires_at, now_unix())
     }
 }
 
@@ -87,6 +97,9 @@ fn parse_creds(raw: &str, source: String) -> Option<ClaudeCreds> {
     let expires_at = pick(&json, &[&["claudeAiOauth", "expiresAt"], &["expiresAt"]])
         .and_then(Value::as_u64)
         .map(|v| if v > 10_000_000_000 { v / 1000 } else { v });
+    let refresh_expires_at = pick(&json, &[&["claudeAiOauth", "refreshTokenExpiresAt"], &["refreshTokenExpiresAt"]])
+        .and_then(Value::as_u64)
+        .map(|v| if v > 10_000_000_000 { v / 1000 } else { v });
     let subscription = pick(
         &json,
         &[&["claudeAiOauth", "subscriptionType"], &["subscriptionType"]],
@@ -98,6 +111,7 @@ fn parse_creds(raw: &str, source: String) -> Option<ClaudeCreds> {
         access_token,
         has_refresh_token,
         expires_at,
+        refresh_expires_at,
         source_path: source,
         subscription,
     })
@@ -170,6 +184,7 @@ fn from_env() -> Option<ClaudeCreds> {
         access_token: token.to_string(),
         has_refresh_token: false,
         expires_at: None,
+        refresh_expires_at: None,
         source_path: source,
         subscription: None,
     })
@@ -260,6 +275,19 @@ mod tests {
         assert_eq!(ended.reason.as_deref(), Some("time_limit"));
         assert_eq!(ended.subscription.as_deref(), Some("team"));
         assert_eq!(ended.refresh_expired_at, Some(1_794_593_118));
+    }
+
+    #[test]
+    fn reads_access_and_session_expiry_without_exposing_tokens() {
+        let raw = r#"{"claudeAiOauth":{"accessToken":"abc","refreshToken":"def","expiresAt":1797315000014,
+            "refreshTokenExpiresAt":1799514040014,"subscriptionType":"team"}}"#;
+        let c = parse_creds(raw, "test".into()).expect("creds");
+        assert!(c.has_refresh_token);
+        assert_eq!(c.expires_at, Some(1_797_315_000));
+        assert_eq!(c.refresh_expires_at, Some(1_799_514_040));
+        // Older files without the field still parse.
+        let old = parse_creds(r#"{"claudeAiOauth":{"accessToken":"abc","expiresAt":1}}"#, "t".into()).unwrap();
+        assert_eq!(old.refresh_expires_at, None);
     }
 
     #[test]
