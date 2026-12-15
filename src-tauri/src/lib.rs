@@ -443,6 +443,10 @@ pub fn run() {
                 restart_per_provider_scheduler(app.handle(), &state_ref);
             }
 
+            // Keep the Claude Code sign-in renewed while the app runs (its
+            // access token lasts ~8 h; Claude Code only renews it when used).
+            tauri::async_runtime::spawn(providers::claude::renew::keep_alive());
+
             // Initial bootstrap refresh so the UI has data on first paint.
             let app_handle = app.handle().clone();
             tauri::async_runtime::spawn(async move {

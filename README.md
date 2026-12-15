@@ -55,7 +55,7 @@ If you use several AI coding tools at once, you have probably been cut off mid-t
 
 ## Privacy & security
 
-- **Read-only credentials.** QuotaPulse reads each tool's existing login files and never modifies, refreshes or stores your credentials.
+- **Read-only credentials.** QuotaPulse reads each tool's existing login files and never modifies or stores your credentials. Claude Code's access token lasts about 8 hours, so when it is about to expire QuotaPulse asks Claude Code itself to renew it (`claude auth status`, in the background, no quota used). Your sign-in then stays valid until the end date set when you signed in, even across nights, sleep and reboots.
 - **Closed HTTPS allowlist.** Network calls go only to official hosts — `api.anthropic.com`, `chatgpt.com`, `cloudcode-pa.googleapis.com`, `generativelanguage.googleapis.com` and `cursor.com` — over HTTPS, with proxies and redirects disabled.
 - **Local services stay local.** Antigravity and LiteLLM are only contacted on `127.0.0.1`.
 - **Signed updates.** Updates come from GitHub Releases, and every package is verified against the public key built into the app before it is installed. The startup check can be turned off in Settings.

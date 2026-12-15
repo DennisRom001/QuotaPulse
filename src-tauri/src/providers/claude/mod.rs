@@ -2,6 +2,7 @@ mod descriptor;
 mod keychain;
 mod log_parser;
 mod oauth_fetcher;
+pub mod renew;
 
 use async_trait::async_trait;
 use chrono::Utc;
@@ -154,10 +155,9 @@ fn snapshot_from_api(oauth: oauth_fetcher::ClaudeOauthWindow) -> UsageSnapshot {
 impl ClaudeProvider {
     async fn resolve(&self, creds: Option<keychain::ClaudeCreds>) -> Result<UsageSnapshot, String> {
         // `read_credentials` already prefers any fresh token (env, OS store,
-        // file), and the file watcher re-reads them the moment Claude Code
-        // renews its session. So "expired" here means every source is
-        // expired: only Claude Code itself (or a long-lived setup-token) can
-        // renew it, and the card says how.
+        // file), and `fetch_usage` has already asked Claude Code to renew a
+        // due one (see `renew`). So "expired" here means the renewal could
+        // not run or the sign-in itself is over: only signing in again helps.
         let mut hint = None;
         let note = match creds {
             None => match run_blocking(keychain::ended_session).await? {
@@ -182,10 +182,9 @@ impl ClaudeProvider {
                 info!("[claude] OAuth token in {} is expired; using local logs", c.source_path);
                 hint = Some(
                     concat!(
-                        "Sesión de Claude caducada: pulsa «Iniciar sesión en Claude» (o abre ",
-                        "Claude Code) y se renovará sola aquí. Para que no caduque, crea un token de ",
-                        "larga duración con `claude setup-token` y guárdalo en la ",
-                        "variable CLAUDE_CODE_OAUTH_TOKEN."
+                        "La sesión de Claude caducó y QuotaPulse no pudo renovarla sola ",
+                        "(¿está instalado el comando `claude`?). Pulsa «Iniciar sesión en Claude» ",
+                        "y la cuota en vivo volverá en cuanto termines."
                     )
                     .to_string(),
                 );
@@ -294,7 +293,16 @@ impl UsageProvider for ClaudeProvider {
         {
             return Ok(crate::providers::litellm_proxy::snapshot(ProviderId::Claude, &base, &stats));
         }
-        let creds = run_blocking(keychain::read_credentials).await?;
+        let mut creds = run_blocking(keychain::read_credentials).await?;
+        // The access token lives ~8 h and only Claude Code renews it: ask it
+        // to now, before the token is used (overnight, after sleep or a
+        // reboot it is usually already expired while the sign-in is valid).
+        if creds.as_ref().is_some_and(keychain::ClaudeCreds::needs_renewal)
+            && renew::ensure_fresh().await == renew::Outcome::Renewed
+        {
+            creds = run_blocking(keychain::read_credentials).await?;
+        }
+        let session_end = creds.as_ref().and_then(|c| renew::session_end_hint(c.refresh_expires_at, crate::providers::http::now_unix()));
         let plan = creds
             .as_ref()
             .and_then(|c| c.subscription.as_deref())
@@ -310,6 +318,9 @@ impl UsageProvider for ClaudeProvider {
         };
         if snapshot.plan.is_none() {
             snapshot.plan = plan;
+        }
+        if snapshot.hint.is_none() {
+            snapshot.hint = session_end;
         }
         Ok(snapshot)
     }

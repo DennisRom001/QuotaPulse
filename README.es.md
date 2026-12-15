@@ -39,7 +39,7 @@ QuotaPulse es una aplicación de escritorio ligera (Tauri 2 + Rust + React) que 
 
 ## Privacidad y seguridad
 
-- Las credenciales se **leen** de los archivos de cada herramienta; QuotaPulse nunca las modifica, renueva ni guarda.
+- Las credenciales se **leen** de los archivos de cada herramienta; QuotaPulse nunca las modifica ni las guarda. El token de acceso de Claude Code dura unas 8 horas: cuando está a punto de caducar, QuotaPulse le pide a la propia Claude Code que lo renueve (`claude auth status`, en segundo plano y sin gastar cuota). Así la sesión sigue activa hasta la fecha fijada al iniciar sesión, aunque pasen noches, suspensiones o reinicios.
 - Todas las peticiones salen por HTTPS a una lista cerrada de dominios oficiales (`api.anthropic.com`, `chatgpt.com`, `cloudcode-pa.googleapis.com`, `generativelanguage.googleapis.com`, `cursor.com`), sin proxies ni redirecciones.
 - Los servicios locales (Antigravity, LiteLLM) solo se usan en `127.0.0.1`.
 - Actualizaciones automáticas firmadas desde GitHub Releases: cada paquete se verifica con la clave pública incluida en la app antes de instalarse. La comprobación al arrancar se puede desactivar en Ajustes.
