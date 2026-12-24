@@ -1,7 +1,7 @@
 {
   "name": "quotapulse",
   "private": true,
-  "version": "1.5.2",
+  "version": "1.6.0-rc.1",
   "description": "LumeQuota: real-time quota monitor for Claude, ChatGPT, Gemini, Cursor and LiteLLM Proxy.",
   "author": "Dennis Romero",
   "repository": {
