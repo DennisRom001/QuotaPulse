@@ -1,4 +1,4 @@
-# Builds, signs and publishes a QuotaPulse release when a version tag is pushed.
+# Builds, signs and publishes a LumeQuota release when a version tag is pushed.
 #
 #   git tag v1.5.0 && git push origin v1.5.0
 #
@@ -19,7 +19,7 @@
 #   3. publish         — marks the release public and "latest" only once every
 #                        platform has uploaded, so latest.json is never partial.
 #
-# Installed copies of QuotaPulse then find the update at
+# Installed copies of LumeQuota then find the update at
 # https://github.com/DennisRom001/QuotaPulse/releases/latest/download/latest.json
 #
 # Required repository secrets:
@@ -86,17 +86,17 @@ jobs:
           # v1.5.1-rc.1, v2.0.0-beta.2… → pre-release.
           if [[ "$TAG" == *-* ]]; then
             prerelease=true
-            body="Pre-release of QuotaPulse $TAG for testing, with installers for Windows, macOS and Linux. Install it by hand; automatic updates only offer official releases."
+            body="Pre-release of LumeQuota $TAG for testing, with installers for Windows, macOS and Linux. Install it by hand; automatic updates only offer official releases."
           else
             prerelease=false
-            body="Installers for QuotaPulse $TAG on Windows, macOS and Linux. Existing installations update themselves (Settings → About → check for updates)."
+            body="Installers for LumeQuota $TAG on Windows, macOS and Linux. Existing installations update themselves (Settings → About → check for updates)."
           fi
           # Take the id straight from the create response. Looking the draft
           # up afterwards in the release list by tag_name is not reliable (the
           # v1.5.0 run created the draft but the lookup came back empty).
           id=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" \
             -f tag_name="$TAG" \
-            -f name="QuotaPulse $TAG" \
+            -f name="LumeQuota $TAG" \
             -f body="$body" \
             -F draft=true -F prerelease="$prerelease" \
             --jq '.id')

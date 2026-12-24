@@ -15,3 +15,13 @@ export const formatWindowPercent = (window?: UsageWindow): string => {
   if (window?.accuracy === 'approximate') return `~${Math.round(value)}%`;
   return `${Number(value.toFixed(2))}%`;
 };
+
+/**
+ * Colour for a percentage written as text: plain text below 70 % (the light
+ * green of the bars is unreadable as text on a light card), then ochre / red.
+ */
+export const percentTextColor = (pct: number) => {
+  if (pct >= 90) return 'var(--qp-danger)';
+  if (pct >= 70) return 'var(--qp-warn)';
+  return 'var(--qp-text)';
+};

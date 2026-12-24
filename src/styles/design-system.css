@@ -1,81 +1,97 @@
 /* ─────────────────────────────────────────────────────────────────────────
-   QuotaPulse design system — "Tinta sobre papel" (loaded last; see DESIGN.md).
+   LumeQuota design system (loaded last; see DESIGN.md).
 
-   * Warm paper ground, white sheet cards, 1px hairlines, almost no shadow.
-   * Ink is the only colour for data. Ochre / red appear only when a usage
-     threshold is crossed; green only for the LIVE dot.
-   * One ink block per view for the headline figure.
-   * 4px progress lines, tabular figures, fully rounded pills.
-   * No glass, blur, gradients, glows or blue-tinted greys.
+   * Light "Tactile Workspace": soft stone ground, warm white cards.
+   * Dark "Bento Studio": deep graphite ground, slate cards.
+   * One accent, Lume green #3DDC84: the active item, live quota and progress.
+     Text on it is always the dark --qp-on-accent; the accent itself is never
+     used for text on a light surface (--qp-live is the readable green).
+   * Ochre / red appear only when a usage threshold is crossed.
+   * 1px hairlines, one very soft shadow in light; no glass, glow or gradient.
 
    Earlier stylesheets keep their layout rules; this layer re-points their
    colour variables at these tokens and overrides decorative effects, so every
-   view shares one look.
+   view shares one look. The `qp-` prefix is internal and predates the name.
    ───────────────────────────────────────────────────────────────────────── */
 
-/* ── Tokens: light (paper) ── */
+/* ── Tokens: light (Tactile Workspace) ── */
 :root,
 html[data-theme='light'] {
-  --qp-bg: #f4f3ef;                 /* paper */
-  --qp-surface: #ffffff;            /* sheet */
-  --qp-surface-2: #faf9f6;          /* paper-soft: rows and insets */
-  --qp-surface-hover: #f7f6f2;
-  --qp-rail: #eceae4;               /* bar and segmented tracks */
-  --qp-border: #e4e1da;             /* hairline */
-  --qp-border-strong: #cfcbc2;
-  --qp-text: #111111;               /* ink */
-  --qp-text-2: #4a4843;             /* ink secondary */
-  --qp-muted: #6f6c64;              /* ink muted (≥ 4.5:1 on sheet) */
-  --qp-faint: #8f8b82;              /* decorative only, never body text */
-  --qp-ink: #111111;                /* data fill, primary buttons, active nav */
-  --qp-on-ink: #f4f3ef;
-  --qp-ink-hover: #000000;
-  --qp-block-bg: #111111;           /* the ink block */
-  --qp-block-text: #f4f3ef;
-  --qp-block-muted: #a9a69e;
-  --qp-block-rail: rgb(244 243 239 / 0.18);
-  --qp-block-fill: #f4f3ef;
-  --qp-estimate: #a8a59d;
-  --qp-live: #23784a;
-  --qp-live-on-block: #5cc28a;
-  --qp-warn: #a15c00;
+  --qp-bg: #eceee9;                 /* soft stone */
+  --qp-surface: #faf9f5;            /* cards */
+  --qp-surface-2: #ffffff;          /* rows and insets on a card */
+  --qp-surface-hover: #f3f4ef;
+  --qp-rail: #e1e4dd;               /* progress and segmented tracks */
+  --qp-border: #dce0d8;             /* hairline */
+  --qp-border-strong: #c2c8bd;
+  --qp-text: #1f2933;
+  --qp-text-2: #52606d;
+  --qp-muted: #5c6975;              /* smallest text (≥ 4.5:1 on ground and cards) */
+  --qp-faint: #8b96a0;              /* decorative only, never body text */
+  --qp-ink: #1f2933;                /* primary buttons, focus rings */
+  --qp-on-ink: #faf9f5;
+  --qp-ink-hover: #0f1720;
+  --qp-accent: #3ddc84;             /* Lume green */
+  --qp-on-accent: #0f291e;
+  --qp-accent-soft: #d3f3df;        /* tinted pill behind accent text */
+  --qp-fill: var(--qp-accent);      /* progress fill */
+  --qp-chart: #1f9d5a;              /* thin lines need more contrast than bars */
+  --qp-estimate: #a3aca4;
+  --qp-live: #14703f;               /* the accent as readable text */
+  --qp-live-dot: var(--qp-accent);
+  --qp-warn: #945400;               /* as text */
+  --qp-warn-fill: #d98e24;          /* as bar or dot */
   --qp-danger: #b42318;
-  --qp-shadow: 0 1px 2px rgb(17 17 17 / 0.04);
+  --qp-active: #52606d;             /* ACTIVE status: hollow dot */
+  --qp-notice-bg: #fbf1dc;
+  --qp-notice-border: #d99a38;
+  --qp-notice-line: dashed;
+  --qp-notice-text: #6e4b10;
+  --qp-notice-btn-bg: #ffffff;
+  --qp-notice-btn-border: #dccfb2;
+  --qp-notice-btn-text: #1f2933;
+  --qp-code-bg: rgb(31 41 51 / 0.07);
+  --qp-shadow: 0 1px 2px rgb(31 41 51 / 0.05);
   --qp-track: var(--qp-rail);
-  --qp-accent: var(--qp-ink);       /* legacy name: selection / focus = ink */
-  --qp-active: var(--qp-text);      /* ACTIVE status = ink, hollow dot */
   --qp-radius: 14px;
   --qp-radius-sm: 9px;
+  --qp-radius-dock: 12px;
   --qp-pad: 14px;
   color-scheme: light;
 }
 
-/* ── Tokens: dark (chalk on charcoal, neutral — never blue) ── */
+/* ── Tokens: dark (Bento Studio) ── */
 html[data-theme='dark'] {
-  --qp-bg: #141413;
-  --qp-surface: #1c1c1a;
-  --qp-surface-2: #222220;
-  --qp-surface-hover: #252523;
-  --qp-rail: #2e2d2a;
-  --qp-border: #2e2d2a;
-  --qp-border-strong: #45433f;
-  --qp-text: #edebe6;
-  --qp-text-2: #b5b2aa;
-  --qp-muted: #8a877f;
-  --qp-faint: #6b6862;
-  --qp-ink: #edebe6;
-  --qp-on-ink: #141413;
+  --qp-bg: #121417;
+  --qp-surface: #1e2128;
+  --qp-surface-2: #252932;
+  --qp-surface-hover: #292d36;
+  --qp-rail: #2d323c;
+  --qp-border: #2d323c;
+  --qp-border-strong: #434a57;
+  --qp-text: #f1f5f9;
+  --qp-text-2: #94a3b8;
+  --qp-muted: #8c9bb0;
+  --qp-faint: #64748b;
+  --qp-ink: #f1f5f9;
+  --qp-on-ink: #121417;
   --qp-ink-hover: #ffffff;
-  --qp-block-bg: #edebe6;
-  --qp-block-text: #141413;
-  --qp-block-muted: #5e5b55;
-  --qp-block-rail: rgb(20 20 19 / 0.16);
-  --qp-block-fill: #141413;
-  --qp-estimate: #77746d;
-  --qp-live: #5cc28a;
-  --qp-live-on-block: #1f6b41;
+  --qp-accent-soft: rgb(61 220 132 / 0.14);
+  --qp-chart: var(--qp-accent);
+  --qp-estimate: #6b7789;
+  --qp-live: #3ddc84;
   --qp-warn: #e0a040;
+  --qp-warn-fill: #e0a040;
   --qp-danger: #f07164;
+  --qp-active: #7fa3c0;
+  --qp-notice-bg: #262016;
+  --qp-notice-border: #c58a2b;
+  --qp-notice-line: solid;
+  --qp-notice-text: #eadfc9;
+  --qp-notice-btn-bg: #f1f5f9;
+  --qp-notice-btn-border: #f1f5f9;
+  --qp-notice-btn-text: #121417;
+  --qp-code-bg: rgb(241 245 249 / 0.1);
   --qp-shadow: none;
   color-scheme: dark;
 }
@@ -97,7 +113,7 @@ html[data-theme='light'] {
   --tooltip-bg: var(--qp-ink);
   --tooltip-border: var(--qp-ink);
   --meter-track: var(--qp-rail);
-  --toggle-track-on: var(--qp-ink);
+  --toggle-track-on: var(--qp-accent);
   --toggle-track-off: var(--qp-rail);
   --toggle-knob: var(--qp-surface);
   --claude-tint: transparent;
@@ -129,7 +145,7 @@ html[data-theme='light'] {
 
 /* ── Window ──
    The OS window stays transparent (tauri.conf.json); the page paints one
-   solid paper sheet across it, with the Windows 11 corner radius. */
+   solid ground across it, with the Windows 11 corner radius. */
 html,
 #root {
   background: transparent;
@@ -149,6 +165,11 @@ body {
 .main-content,
 .app-header {
   background: transparent !important;
+}
+
+/* Lines the range selector up with the right edge of the cards. */
+.app-header {
+  padding: 4px 16px 2px 12px;
 }
 
 /* ── Remove every glass / decorative effect ── */
@@ -231,7 +252,7 @@ body {
 /* ── Header / navigation ── */
 .nav-bar {
   background: transparent !important;
-  border-bottom: 1px solid var(--qp-border) !important;
+  border-bottom: 0 !important;
   box-shadow: none !important;
   padding: 10px 12px 8px;
   gap: 8px;
@@ -244,16 +265,20 @@ body {
   color: var(--qp-text);
 }
 
-.nav-pill-row {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
+/* The dock: one segmented bar, accent pill on the active item. */
+.nav-pill-row,
+.nav-pill-bar {
+  padding: 3px !important;
+  background: var(--qp-surface) !important;
+  border: 1px solid var(--qp-border) !important;
+  border-radius: var(--qp-radius-dock) !important;
+  box-shadow: var(--qp-shadow) !important;
 }
 
 .nav-pill {
   color: var(--qp-text-2);
-  border: 1px solid transparent !important;
-  border-radius: 999px !important;
+  border: 0 !important;
+  border-radius: 9px !important;
   background: transparent !important;
   box-shadow: none !important;
 }
@@ -266,17 +291,9 @@ body {
 .nav-pill-active,
 .nav-pill-active[class*='nav-pill-tint-'],
 .nav-pill-active:hover {
-  color: var(--qp-on-ink) !important;
-  background: var(--qp-ink) !important;
-  border-color: var(--qp-ink) !important;
+  color: var(--qp-on-accent) !important;
+  background: var(--qp-accent) !important;
   box-shadow: none !important;
-}
-
-/* Provider pills keep their monogram legible: active = sheet chip with ink ring. */
-.nav-pill-active[class*='nav-pill-tint-'] {
-  color: var(--qp-text) !important;
-  background: var(--qp-surface) !important;
-  border-color: var(--qp-ink) !important;
 }
 
 .nav-action-btn,
@@ -354,15 +371,13 @@ body {
   background: var(--qp-rail);
 }
 
-.qp-btn-accent,
-.qp-hint-btn {
+.qp-btn-accent {
   background: var(--qp-ink);
   border-color: var(--qp-ink);
   color: var(--qp-on-ink);
 }
 
-.qp-btn-accent:hover,
-.qp-hint-btn:hover:not(:disabled) {
+.qp-btn-accent:hover {
   background: var(--qp-ink-hover);
   border-color: var(--qp-ink-hover);
 }
@@ -413,13 +428,13 @@ body {
 }
 
 .qp-switch[aria-pressed='true'] .qp-switch-track {
-  background: var(--qp-ink);
-  border-color: var(--qp-ink);
+  background: var(--qp-accent);
+  border-color: var(--qp-accent);
 }
 
 .qp-switch[aria-pressed='true'] .qp-switch-knob {
   transform: translateX(12px);
-  background: var(--qp-on-ink);
+  background: var(--qp-on-accent);
   box-shadow: none;
 }
 
@@ -429,7 +444,7 @@ body {
   border-radius: 999px;
 }
 
-/* ── Segmented pills: rail track, sheet chip for the active option ── */
+/* ── Segmented pills: rail track, accent pill for the active option ── */
 .period-selector,
 .qp-sources,
 .stg-toggle-row {
@@ -471,18 +486,16 @@ body {
 .period-selector .period-selector-group .glass-pill[data-active='true'],
 .qp-source.is-selected,
 .stg-toggle-active {
-  background: var(--qp-surface) !important;
-  border-color: var(--qp-border) !important;
-  color: var(--qp-text) !important;
-  box-shadow: var(--qp-shadow) !important;
+  background: var(--qp-accent) !important;
+  color: var(--qp-on-accent) !important;
 }
 
-html[data-theme='dark'] .period-selector .period-selector-group .glass-pill[aria-pressed='true'],
-html[data-theme='dark'] .period-selector .period-selector-group .glass-pill.is-active,
-html[data-theme='dark'] .qp-source.is-selected,
-html[data-theme='dark'] .stg-toggle-active {
-  background: #3a3936 !important;
-  border-color: #4a4844 !important;
+/* The range selector floats above the cards, on its own to the right. */
+.period-selector {
+  align-self: flex-end;
+  background: var(--qp-surface) !important;
+  border: 1px solid var(--qp-border) !important;
+  box-shadow: var(--qp-shadow) !important;
 }
 
 .period-selector .period-selector-custom input {
@@ -525,10 +538,10 @@ html[data-theme='dark'] .stg-toggle-active {
   color: var(--qp-text) !important;
 }
 
-/* ── Progress bars: 4px ink line on a rail ── */
+/* ── Progress bars: 5px accent line on a neutral rail ── */
 .qp-bar,
 .usage-bar-track {
-  height: 4px !important;
+  height: 5px !important;
   border-radius: 9999px !important;
   background: var(--qp-rail) !important;
   box-shadow: none !important;
@@ -541,8 +554,8 @@ html[data-theme='dark'] .stg-toggle-active {
   filter: none !important;
 }
 
-.usage-bar-fill.bar-green { background: var(--qp-ink) !important; }
-.usage-bar-fill.bar-yellow { background: var(--qp-warn) !important; }
+.usage-bar-fill.bar-green { background: var(--qp-fill) !important; }
+.usage-bar-fill.bar-yellow { background: var(--qp-warn-fill) !important; }
 .usage-bar-fill.bar-red { background: var(--qp-danger) !important; }
 
 /* ── Status dots: no glow, no pulse ── */
@@ -559,13 +572,16 @@ html[data-theme='dark'] .stg-toggle-active {
 }
 
 .nav-pill-dot.health-active,
-.nav-tab-dot.health-active { background: var(--qp-live) !important; }
+.nav-tab-dot.health-active { background: var(--qp-live-dot) !important; }
 .nav-pill-dot.health-waiting,
-.nav-tab-dot.health-waiting { background: var(--qp-warn) !important; }
+.nav-tab-dot.health-waiting { background: var(--qp-warn-fill) !important; }
 .nav-pill-dot.health-error,
 .nav-tab-dot.health-error { background: var(--qp-danger) !important; }
 .nav-pill-dot.health-unknown,
 .nav-tab-dot.health-unknown { background: var(--qp-faint) !important; opacity: 1; }
+
+/* On the accent pill the dots keep a ring of the dark tone to stay visible. */
+.nav-pill-active .nav-pill-dot { box-shadow: 0 0 0 1.5px var(--qp-on-accent) !important; }
 
 /* ── Scrollbar ── */
 .qp-scroll::-webkit-scrollbar-thumb {
@@ -670,7 +686,7 @@ html[data-theme='dark'] .stg-toggle-active {
 /* ── Provider card (Dashboard) ───────────────────────────────────────────
    360px:  [mark] Name                     58 %
            [mark] Plan · window       Reinicia en 2 h
-           ───────────── 4px bar ──────────────
+           ───────────── 5px bar ──────────────
    ≥440px: the bar moves between the text and the plan column. */
 .qp-pcard {
   display: flex;
@@ -808,7 +824,7 @@ html[data-theme='dark'] .stg-toggle-active {
 
 .qp-pcard-bar {
   grid-area: bar;
-  height: 4px;
+  height: 5px;
   margin-top: 10px;
   border-radius: 9999px;
   background: var(--qp-rail);
@@ -874,15 +890,14 @@ html[data-theme='dark'] .stg-toggle-active {
   flex-shrink: 0;
 }
 
-/* Advisory hint: paper inset with an ochre left rule. */
+/* Advisory hint (e.g. no Codex session): amber notice. */
 .qp-pcard-hint {
   display: block;
-  padding: 7px 10px;
+  padding: 9px 11px;
   border-radius: var(--qp-radius-sm) !important;
-  border: 1px solid var(--qp-border);
-  border-left: 2px solid var(--qp-warn);
-  background: var(--qp-surface-2) !important;
-  color: var(--qp-text-2);
+  border: 1px var(--qp-notice-line) var(--qp-notice-border);
+  background: var(--qp-notice-bg) !important;
+  color: var(--qp-notice-text);
   font-size: 11.5px;
   line-height: 1.45;
 }
@@ -901,10 +916,16 @@ html[data-theme='dark'] .stg-toggle-active {
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid var(--qp-ink);
+  border: 1px solid var(--qp-notice-btn-border);
+  background: var(--qp-notice-btn-bg);
+  color: var(--qp-notice-btn-text);
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
+}
+
+.qp-hint-btn:hover:not(:disabled) {
+  border-color: var(--qp-notice-border);
 }
 
 .qp-hint-btn:disabled {
@@ -919,8 +940,8 @@ html[data-theme='dark'] .stg-toggle-active {
 
 /* ── Settings: refresh-interval cards ── */
 .stg-cadence-card-active {
-  background: var(--qp-surface) !important;
-  border-color: var(--qp-ink) !important;
+  background: var(--qp-accent-soft) !important;
+  border-color: var(--qp-accent) !important;
   box-shadow: none !important;
 }
 
@@ -930,7 +951,7 @@ html[data-theme='dark'] .stg-toggle-active {
 }
 
 .stg-cadence-card-active .stg-cadence-bar {
-  background: var(--qp-ink) !important;
+  background: var(--qp-accent) !important;
 }
 
 /* ── Update banner / About update state ── */
@@ -1013,15 +1034,17 @@ html[data-theme='dark'] .stg-toggle-active {
   }
 }
 
-/* ── Ink block (signature): the one headline figure per view ── */
+/* ── Headline card: the one figure closest to its limit ── */
 .qp-ink {
   display: grid;
   gap: 8px;
   margin-bottom: 10px;
   padding: 14px;
+  border: 1px solid var(--qp-border);
   border-radius: var(--qp-radius);
-  background: var(--qp-block-bg);
-  color: var(--qp-block-text);
+  background: var(--qp-surface);
+  box-shadow: var(--qp-shadow);
+  color: var(--qp-text);
   min-width: 0;
 }
 
@@ -1038,7 +1061,7 @@ html[data-theme='dark'] .stg-toggle-active {
 .qp-ink-caption {
   font-size: 10.5px;
   font-weight: 500;
-  color: var(--qp-block-muted);
+  color: var(--qp-muted);
 }
 
 .qp-ink-live {
@@ -1047,19 +1070,19 @@ html[data-theme='dark'] .stg-toggle-active {
   gap: 5px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--qp-block-rail);
+  background: var(--qp-accent-soft);
   font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--qp-block-text);
+  color: var(--qp-live);
 }
 
 .qp-ink-live-dot {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--qp-live-on-block);
+  background: var(--qp-live-dot);
 }
 
 .qp-ink-provider {
@@ -1088,9 +1111,9 @@ html[data-theme='dark'] .stg-toggle-active {
 }
 
 .qp-ink-bar {
-  height: 4px;
+  height: 6px;
   border-radius: 999px;
-  background: var(--qp-block-rail);
+  background: var(--qp-rail);
   overflow: hidden;
 }
 
@@ -1098,15 +1121,13 @@ html[data-theme='dark'] .stg-toggle-active {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: var(--qp-block-fill);
+  background: var(--qp-fill);
   transition: width 0.35s ease;
 }
 
-/* Past a threshold the bar takes the status colour (light enough on ink). */
-.qp-ink.is-warn .qp-ink-bar > span { background: #e0a040; }
-.qp-ink.is-danger .qp-ink-bar > span { background: #f07164; }
-html[data-theme='dark'] .qp-ink.is-warn .qp-ink-bar > span { background: #a15c00; }
-html[data-theme='dark'] .qp-ink.is-danger .qp-ink-bar > span { background: #b42318; }
+/* Past a threshold the bar takes the status colour. */
+.qp-ink.is-warn .qp-ink-bar > span { background: var(--qp-warn-fill); }
+.qp-ink.is-danger .qp-ink-bar > span { background: var(--qp-danger); }
 
 .qp-ink-window,
 .qp-ink-reset {
@@ -1115,7 +1136,7 @@ html[data-theme='dark'] .qp-ink.is-danger .qp-ink-bar > span { background: #b423
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 11px;
-  color: var(--qp-block-muted);
+  color: var(--qp-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1128,11 +1149,11 @@ html[data-theme='dark'] .qp-ink.is-danger .qp-ink-bar > span { background: #b423
   font-size: 12px;
   font-weight: 500;
   line-height: 1.45;
-  color: var(--qp-block-text);
+  color: var(--qp-text);
 }
 
 .qp-ink.is-compact {
-  padding: 12px;
+  padding: 9px 12px;
   gap: 6px;
 }
 
@@ -1140,7 +1161,7 @@ html[data-theme='dark'] .qp-ink.is-danger .qp-ink-bar > span { background: #b423
   font-size: 20px;
 }
 
-/* ACTIVE status: hollow ink dot (present, but no live figure). */
+/* ACTIVE status: hollow dot (present, but no live figure). */
 .qp-status-dot {
   border: 1.5px solid transparent;
   box-sizing: border-box;
@@ -1159,12 +1180,12 @@ html[data-theme='dark'] .qp-ink.is-danger .qp-ink-bar > span { background: #b423
   vertical-align: middle;
 }
 
-/* ── Providers are never colour-coded: every per-provider accent is ink ──
+/* ── Providers are never colour-coded: every per-provider accent is Lume green ──
    (inline `--widget-accent` triplets from older components lose to this). */
-* { --widget-accent: 17 17 17 !important; }
-html[data-theme='dark'] * { --widget-accent: 237 235 230 !important; }
+* { --widget-accent: 31 157 90 !important; }
+html[data-theme='dark'] * { --widget-accent: 61 220 132 !important; }
 
-/* ── Settings: theme cards are paper / charcoal swatches, not gradients ── */
+/* ── Settings: theme cards are flat swatches, not gradients ── */
 .stg-theme-card {
   border-radius: var(--qp-radius-sm) !important;
   border: 1px solid var(--qp-border) !important;
@@ -1178,8 +1199,8 @@ html[data-theme='dark'] * { --widget-accent: 237 235 230 !important; }
 }
 
 .stg-theme-card-active {
-  border-color: var(--qp-ink) !important;
-  background: var(--qp-surface) !important;
+  border-color: var(--qp-accent) !important;
+  box-shadow: 0 0 0 1px var(--qp-accent) !important;
 }
 
 .stg-theme-preview {
@@ -1188,21 +1209,21 @@ html[data-theme='dark'] * { --widget-accent: 237 235 230 !important; }
 }
 
 .stg-theme-preview-light {
-  --preview-bg: #f4f3ef;
-  --preview-line: #111111;
-  --preview-card: #ffffff;
+  --preview-bg: #eceee9;
+  --preview-line: #3ddc84;
+  --preview-card: #faf9f5;
 }
 
 .stg-theme-preview-dark {
-  --preview-bg: #141413;
-  --preview-line: #edebe6;
-  --preview-card: #252523;
+  --preview-bg: #121417;
+  --preview-line: #3ddc84;
+  --preview-card: #1e2128;
 }
 
 .stg-theme-preview-system {
-  --preview-bg: linear-gradient(90deg, #f4f3ef 50%, #141413 50%);
-  --preview-line: #8a877f;
-  --preview-card: rgb(138 135 127 / 0.35);
+  --preview-bg: linear-gradient(90deg, #eceee9 50%, #121417 50%);
+  --preview-line: #3ddc84;
+  --preview-card: rgb(139 150 160 / 0.35);
 }
 
 .stg-theme-label {
@@ -1228,14 +1249,51 @@ html[data-theme='dark'] * { --widget-accent: 237 235 230 !important; }
   flex-shrink: 0;
 }
 
-/* The ink-tile app mark keeps an outline on charcoal so the tile reads. */
-html[data-theme='dark'] .nav-logo,
-html[data-theme='dark'] .abt-logo {
-  border-radius: 4px;
-  outline: 1px solid #3a3936;
+/* ── Provider logo slot: a fixed square; any file fits, centred ── */
+.qp-mark {
+  display: inline-grid;
+  place-items: center;
+  line-height: 0;
 }
 
-/* ── Widget mode (360 × 274): ink block + one row per provider ── */
+.qp-mark > img,
+.qp-mark > svg {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.qp-mark > .on-dark,
+html[data-theme='dark'] .qp-mark > .on-light,
+.qp-capsule .qp-mark > .on-light {
+  display: none;
+}
+
+html[data-theme='dark'] .qp-mark > .on-dark,
+.qp-capsule .qp-mark > .on-dark {
+  display: block;
+}
+
+/* ── App mark: its slate half needs a light tile on graphite ── */
+.nav-logo {
+  width: 22px;
+  height: 22px;
+}
+
+html[data-theme='dark'] .nav-logo,
+html[data-theme='dark'] .abt-logo-frame {
+  background: #faf9f5 !important;
+}
+
+html[data-theme='dark'] .nav-logo {
+  padding: 1px;
+  border-radius: 6px;
+}
+
+/* ── Widget mode (360 × 274): headline card + one row per provider ── */
 .qp-widget-usage.qp-scroll {
   display: grid;
   align-content: start;
@@ -1352,27 +1410,35 @@ html[data-theme='dark'] .abt-logo {
   padding-block: 3px;
 }
 
-/* ── Numbers are set in the UI face with tabular figures; mono is only for
-   paths, commands and identifiers (DESIGN.md → Typography). ── */
+/* ── Figures are set in JetBrains Mono with tabular digits, so nothing moves
+   on refresh (DESIGN.md → Typography). ── */
+.qp-ink-figure,
+.qp-pcard-pct,
+.qp-wrow-pct,
+.qp-wrow-win,
+.qp-capsule-pct,
+.qp-login-input,
 .overview-card-pct,
-.overview-card-cost-label,
-.widget-provider-window-label,
 .widget-provider-value,
 .widget-provider-reset,
 .overview-card-reset,
 .pcard-window-pct,
-.pcard-window-label,
 .pcard-reset,
 .pcard-cost-value,
-.pcard-cost-label,
 .pcard-stat-value,
-.cmp-legend,
+.pcard-model-stat,
+.pcard-model-cost,
+.pcard-proj-cost,
+.pcard-proj-stat-val,
+.pcard-cache-amount,
+.pcard-cache-stat-v,
+.usage-bar-pct,
 .cmp-share,
-.stg-metric-value,
+.proj-card-cost,
 .proj-stat-value {
-  font-family: var(--font-ui) !important;
+  font-family: var(--font-mono) !important;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0 !important;
+  letter-spacing: -0.03em !important;
 }
 
 .overview-card-status-badge,
@@ -1432,13 +1498,13 @@ html[data-theme='dark'] .abt-logo {
   border-radius: var(--qp-radius);
   background: var(--qp-surface);
   color: var(--qp-text);
-  box-shadow: 0 16px 40px rgb(17 17 17 / 0.18);
+  box-shadow: 0 16px 40px rgb(31 41 51 / 0.18);
   overflow: auto;
   font-family: inherit;
 }
 
 .qp-login::backdrop {
-  background: rgb(17 17 17 / 0.38);
+  background: rgb(31 41 51 / 0.38);
 }
 
 .qp-login-head {

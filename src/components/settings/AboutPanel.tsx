@@ -115,7 +115,7 @@ const AboutPanel = () => {
     {/* Hero */}
     <div className="abt-hero">
       <div className="abt-logo-frame">
-        <img src="/quotapulse-mark.svg" alt="QuotaPulse" className="abt-logo" />
+        <img src="/lumequota-mark.png" alt="LumeQuota" className="abt-logo" />
       </div>
       <div className="abt-hero-copy">
         <span className="abt-app-name">{APP_NAME}</span>

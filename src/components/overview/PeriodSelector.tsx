@@ -29,7 +29,7 @@ const PeriodSelector = () => {
               active={active}
               onClick={() => setTrendPreset(option.days)}
             >
-              {option.label}
+              <span className="qp-num">{option.label}</span>
             </GlassPill>
           );
         })}

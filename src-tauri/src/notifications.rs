@@ -15,10 +15,10 @@ use crate::usage::models::UsageAlert;
 use crate::usage::models::{AlertSeverity, ProviderId};
 use crate::AppState;
 
-/// App display name used to anchor notifications to QuotaPulse on macOS
+/// App display name used to anchor notifications to LumeQuota on macOS
 /// and as a title prefix. Kept as a literal so this module stays
 /// self-contained rather than depending on the Tauri config object.
-const APP_DISPLAY_NAME: &str = "QuotaPulse";
+const APP_DISPLAY_NAME: &str = "LumeQuota";
 
 /// Returns every alert that belongs to `provider`.
 fn provider_alerts(alerts: &[UsageAlert], provider: ProviderId) -> Vec<&UsageAlert> {

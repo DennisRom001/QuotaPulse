@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { useVisibleInterval } from '@/hooks/usePageVisible';
 import { ProviderMark } from '@/components/providers/ProviderLogo';
 import { formatRemaining } from '@/components/meters/ResetCountdown';
+import Figures from '@/components/text/Figures';
 import { ProviderId, UsageSnapshot, UsageWindow } from '@/types';
 import { formatWindowPercent } from '@/utils/percent';
 
 /*
- * The ink block (DESIGN.md → The One Block Rule): the single most important
+ * The headline card (DESIGN.md → The One Headline Rule): the single most important
  * real figure on screen — the live quota window closest to its limit.
  *
  * Only live, provider-reported figures qualify. Estimates (Cursor), local-log
@@ -109,8 +110,8 @@ const InkBlock = ({ snapshots, providers, compact = false }: InkBlockProps) => {
         <span style={{ width: `${pct}%` }} />
       </div>
       <div className="qp-ink-meta">
-        <span className="qp-ink-window">{WINDOW_NAMES[window.window_type] ?? 'ventana de uso'}</span>
-        {resetMs > 0 && <span className="qp-ink-reset">Se reinicia en {formatRemaining(Math.round(resetMs / 1000))}</span>}
+        <span className="qp-ink-window"><Figures>{WINDOW_NAMES[window.window_type] ?? 'ventana de uso'}</Figures></span>
+        {resetMs > 0 && <span className="qp-ink-reset"><Figures>{`Se reinicia en ${formatRemaining(Math.round(resetMs / 1000))}`}</Figures></span>}
       </div>
     </section>
   );

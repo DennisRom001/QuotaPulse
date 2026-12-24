@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────
-   QuotaPulse layout layer (loaded last).
+   LumeQuota layout layer (loaded last).
 
    1. One scroll region (`.qp-scroll`) per surface, capped at the viewport
       height, with a thin custom scrollbar — content is never clipped.
@@ -172,7 +172,7 @@
 
 .nav-source-chip:focus-visible,
 .qp-source:focus-visible {
-  outline: 2px solid rgba(79, 107, 237, 0.8);
+  outline: 2px solid var(--qp-ink);
   outline-offset: 1px;
 }
 

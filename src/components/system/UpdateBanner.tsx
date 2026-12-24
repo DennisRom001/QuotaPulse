@@ -48,7 +48,7 @@ const UpdateBanner = () => {
           ? `Error al actualizar: ${error}`
           : progress !== undefined
             ? `Instalando v${update.version}${typeof progress === 'number' ? ` · ${progress}%` : '…'}`
-            : `QuotaPulse v${update.version} disponible`}
+            : `LumeQuota v${update.version} disponible`}
       </span>
       {progress === undefined && (
         <>

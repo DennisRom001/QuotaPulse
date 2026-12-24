@@ -39,7 +39,7 @@ const CapsuleSetting = () => {
 };
 
 /**
- * Estimated Cursor usage. Cursor keeps its quota server-side, so QuotaPulse
+ * Estimated Cursor usage. Cursor keeps its quota server-side, so LumeQuota
  * divides the prompts it sees locally this cycle by a prompt budget. The
  * accurate way to set that budget is to calibrate against the real % shown
  * on cursor.com/dashboard.
@@ -77,7 +77,7 @@ const CursorEstimateSection = () => {
       </div>
       <div className="stg-startup-row">
         <span className="stg-startup-text">
-          Cursor guarda su cuota en sus servidores. QuotaPulse la estima a partir de los prompts que ve
+          Cursor guarda su cuota en sus servidores. LumeQuota la estima a partir de los prompts que ve
           en este equipo. Para una cifra cercana, escribe el % que muestra cursor.com/dashboard y pulsa Calibrar.
         </span>
       </div>
@@ -582,7 +582,7 @@ const SettingsPage = () => {
               <Bell size={11} />
               <span>
                 Las notificaciones necesitan el permiso del sistema. Si no aparecen, actívalas para
-                QuotaPulse en Configuración de Windows → Sistema → Notificaciones.
+                LumeQuota en Configuración de Windows → Sistema → Notificaciones.
               </span>
             </div>
             <div className="stg-pp-grid">

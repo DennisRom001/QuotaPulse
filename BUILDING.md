@@ -1,4 +1,9 @@
-# Compilar QuotaPulse
+# Compilar LumeQuota
+
+> La app se llamaba QuotaPulse hasta la v1.5.2. Se mantienen a propósito el identificador
+> `com.quotapulse.desktop`, el ejecutable `QuotaPulse.exe`, `%LOCALAPPDATA%\QuotaPulse` y el repositorio,
+> para no perder ajustes ni romper el actualizador. `src-tauri/installer/hooks.nsh` desinstala la copia
+> antigua al actualizar, y el `upgradeCode` del MSI está fijado al original: no lo cambies.
 
 ## Requisitos
 
@@ -39,9 +44,9 @@ Genera en `src-tauri/target/release/` (o `target/<triple>/release/` con `--targe
 
 | Sistema | Paquetes en `bundle/` | Comando |
 |---|---|---|
-| Windows | `nsis/QuotaPulse_<versión>_x64-setup.exe`, `msi/QuotaPulse_<versión>_x64_en-US.msi` | `npm run tauri build` |
-| macOS | `macos/QuotaPulse.app`, `dmg/QuotaPulse_<versión>_universal.dmg` | `npm run tauri build -- --target universal-apple-darwin --bundles app,dmg` |
-| Linux | `appimage/QuotaPulse_<versión>_amd64.AppImage`, `deb/QuotaPulse_<versión>_amd64.deb` | `npm run tauri build -- --bundles appimage,deb` |
+| Windows | `nsis/LumeQuota_<versión>_x64-setup.exe`, `msi/LumeQuota_<versión>_x64_en-US.msi` | `npm run tauri build` |
+| macOS | `macos/LumeQuota.app`, `dmg/LumeQuota_<versión>_universal.dmg` | `npm run tauri build -- --target universal-apple-darwin --bundles app,dmg` |
+| Linux | `appimage/LumeQuota_<versión>_amd64.AppImage`, `deb/LumeQuota_<versión>_amd64.deb` | `npm run tauri build -- --bundles appimage,deb` |
 
 En macOS la app se firma ad hoc (`"signingIdentity": "-"`) y no se notariza: no hace falta
 una cuenta de desarrollador de Apple. Para notarizar habría que añadir los secrets `APPLE_*`
@@ -70,7 +75,7 @@ No contacta servidores de sellado de tiempo ni modifica los almacenes de confian
 
 ## Releases y actualizaciones automáticas
 
-QuotaPulse se actualiza solo desde GitHub Releases con el updater de Tauri. Cada
+LumeQuota se actualiza solo desde GitHub Releases con el updater de Tauri. Cada
 actualización va firmada y la app la verifica con la clave pública incluida en
 `src-tauri/tauri.conf.json` antes de instalarla.
 

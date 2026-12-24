@@ -85,8 +85,8 @@ const WidgetMode = ({
         <div className="nav-header" data-tauri-drag-region>
           {/* Left: logo + title + refresh */}
           <div className="nav-header-left" data-tauri-drag-region>
-            <img src="/quotapulse-mark.svg" alt="QuotaPulse" className="nav-logo" />
-            <span className="nav-title" data-tauri-drag-region>QuotaPulse</span>
+            <img src="/lumequota-mark.png" alt="LumeQuota" className="nav-logo" />
+            <span className="nav-title" data-tauri-drag-region>LumeQuota</span>
             <button
               className="nav-action-btn"
               onClick={onRefresh}

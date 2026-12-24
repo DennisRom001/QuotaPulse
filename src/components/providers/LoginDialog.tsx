@@ -29,7 +29,7 @@ const stop = (event: SyntheticEvent) => event.stopPropagation();
  * `codex login`) with no console window. Normally the CLI's local redirect
  * finishes the sign-in on its own; the manual code field is a folded fallback
  * for setups where that redirect fails. Progress comes from `login:*` events. The CLI writes
- * its own credentials: QuotaPulse never sees a token.
+ * its own credentials: LumeQuota never sees a token.
  */
 const LoginDialog = ({ provider, onClose }: { provider: LoginProvider; onClose: () => void }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);

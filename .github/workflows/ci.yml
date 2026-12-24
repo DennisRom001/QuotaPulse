@@ -1,4 +1,4 @@
-# Continuous integration for QuotaPulse on Windows, macOS and Linux.
+# Continuous integration for LumeQuota on Windows, macOS and Linux.
 # Builds the frontend, then runs the Rust tests and clippy on each OS, so
 # platform-specific code (#[cfg(target_os = …)]) is compiled and tested for
 # real on all three. Installers are built by release.yml.
@@ -17,6 +17,7 @@ jobs:
       matrix:
         os: [windows-latest, macos-latest, ubuntu-22.04]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ matrix.os == 'macos-latest' && 30 || 360 }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4

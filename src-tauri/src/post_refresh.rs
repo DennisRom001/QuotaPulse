@@ -45,8 +45,8 @@ fn notify_claude_session_change(app: &AppHandle, snapshots: &[UsageSnapshot]) {
     if enabled && !on_screen {
         crate::notifications::show_notification(
             app,
-            "QuotaPulse: sesión de Claude caducada",
-            "Claude Code cerró la sesión. Abre QuotaPulse y pulsa «Iniciar sesión en Claude» para recuperar la cuota en vivo.",
+            "LumeQuota: sesión de Claude caducada",
+            "Claude Code cerró la sesión. Abre LumeQuota y pulsa «Iniciar sesión en Claude» para recuperar la cuota en vivo.",
         );
     }
 }

@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────────────────────────────────
    Floating capsule ("isla"), DESIGN.md → Floating Capsule.
-   An ink strip in both themes (like the ink block): chalk monograms, status
+   A graphite strip in both themes: provider logos, status
    dots in the light status variants, a 2px bar under a monogram only when
    that provider has a real figure.
    ───────────────────────────────────────────────────────────────────────── */
@@ -19,13 +19,15 @@ html.qp-capsule-window #root {
 }
 
 .qp-capsule {
-  /* Status colours readable on ink (the light-on-dark variants). */
-  --qp-live: #5cc28a;
+  /* Status colours readable on graphite (the dark-theme values). */
+  --qp-live: #3ddc84;
+  --qp-fill: #3ddc84;
   --qp-warn: #e0a040;
+  --qp-warn-fill: #e0a040;
   --qp-danger: #f07164;
-  --qp-active: #edebe6;
-  --qp-ink: #f4f3ef;
-  --qp-estimate: #8a877f;
+  --qp-active: #7fa3c0;
+  --qp-ink: #f1f5f9;
+  --qp-estimate: #6b7789;
 
   display: inline-flex;
   align-items: center;
@@ -34,9 +36,9 @@ html.qp-capsule-window #root {
   height: 34px;
   padding: 0 12px 0 14px;
   border-radius: 999px;
-  background: #111111;
-  border: 1px solid rgb(244 243 239 / 0.12);
-  color: #f4f3ef;
+  background: #121417;
+  border: 1px solid rgb(241 245 249 / 0.12);
+  color: #f1f5f9;
   font-family: var(--font-ui);
   white-space: nowrap;
   cursor: default;
@@ -46,7 +48,7 @@ html.qp-capsule-window #root {
 }
 
 .qp-capsule:focus-visible {
-  outline: 2px solid #f4f3ef;
+  outline: 2px solid #f1f5f9;
   outline-offset: -3px;
 }
 
@@ -78,7 +80,7 @@ html.qp-capsule-window #root {
   border-radius: 999px;
   border: 1.5px solid transparent;
   box-sizing: border-box;
-  box-shadow: 0 0 0 1.5px #111111;
+  box-shadow: 0 0 0 1.5px #121417;
 }
 
 .qp-capsule-bar {
@@ -87,7 +89,7 @@ html.qp-capsule-window #root {
   width: 16px;
   height: 2px;
   border-radius: 999px;
-  background: rgb(244 243 239 / 0.18);
+  background: rgb(241 245 249 / 0.18);
   overflow: hidden;
 }
 
@@ -102,13 +104,13 @@ html.qp-capsule-window #root {
   font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: #f4f3ef;
+  color: #f1f5f9;
 }
 
 .qp-capsule-empty {
   font-size: 11px;
   font-weight: 500;
-  color: #a9a69e;
+  color: #94a3b8;
 }
 
 .qp-capsule-toggle {
@@ -121,16 +123,16 @@ html.qp-capsule-window #root {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #a9a69e;
+  color: #94a3b8;
   cursor: pointer;
 }
 
 .qp-capsule-toggle:hover {
-  background: rgb(244 243 239 / 0.12);
-  color: #f4f3ef;
+  background: rgb(241 245 249 / 0.12);
+  color: #f1f5f9;
 }
 
 .qp-capsule-toggle:focus-visible {
-  outline: 2px solid #f4f3ef;
+  outline: 2px solid #f1f5f9;
   outline-offset: 1px;
 }
