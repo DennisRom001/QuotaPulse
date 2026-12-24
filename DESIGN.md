@@ -1,72 +1,50 @@
 ---
-name: QuotaPulse
-description: Monitor de cuotas de IA para Windows — tinta sobre papel, compacto y honesto
+name: LumeQuota
+description: Monitor de cuotas de IA de escritorio — ecosistema Lume, compacto y honesto
 colors:
-  paper: "#F4F3EF"
-  paper-soft: "#FAF9F6"
-  sheet: "#FFFFFF"
-  rail: "#ECEAE4"
-  hairline: "#E4E1DA"
-  ink: "#111111"
-  ink-secondary: "#4A4843"
-  ink-muted: "#6F6C64"
-  ink-block: "#111111"
-  ink-block-text: "#F4F3EF"
-  ink-block-muted: "#A9A69E"
-  estimate-grey: "#A8A59D"
-  live-green: "#23784A"
-  warn-ochre: "#A15C00"
-  danger-red: "#B42318"
-  charcoal: "#141413"
-  charcoal-sheet: "#1C1C1A"
-  charcoal-raised: "#252523"
-  charcoal-rail: "#2E2D2A"
-  charcoal-active: "#3A3936"
-  chalk: "#EDEBE6"
-  chalk-secondary: "#B5B2AA"
-  chalk-muted: "#8A877F"
-  live-green-dark: "#5CC28A"
-  warn-ochre-dark: "#E0A040"
-  danger-red-dark: "#F07164"
+  ground: "#ECEEE9"
+  card: "#FAF9F5"
+  inset: "#FFFFFF"
+  rail: "#E1E4DD"
+  hairline: "#DCE0D8"
+  text: "#1F2933"
+  text-secondary: "#52606D"
+  text-muted: "#5C6975"
+  accent: "#3DDC84"
+  on-accent: "#0F291E"
+  accent-text: "#14703F"
+  chart-line: "#1F9D5A"
+  estimate: "#A3ACA4"
+  warn: "#945400"
+  warn-fill: "#D98E24"
+  danger: "#B42318"
+  notice: "#FBF1DC"
+  notice-border: "#D99A38"
+  notice-text: "#6E4B10"
+  ground-dark: "#121417"
+  card-dark: "#1E2128"
+  inset-dark: "#252932"
+  rail-dark: "#2D323C"
+  hairline-dark: "#2D323C"
+  text-dark: "#F1F5F9"
+  text-secondary-dark: "#94A3B8"
+  text-muted-dark: "#8C9BB0"
+  warn-dark: "#E0A040"
+  danger-dark: "#F07164"
+  notice-dark: "#262016"
+  notice-border-dark: "#C58A2B"
+  notice-text-dark: "#EADFC9"
 typography:
-  figure:
-    fontFamily: "Manrope, Segoe UI Variable, sans-serif"
-    fontSize: "22px"
-    fontWeight: 600
-    letterSpacing: "-0.02em"
-    fontFeature: "\"tnum\" 1"
-  percent:
-    fontFamily: "Manrope, Segoe UI Variable, sans-serif"
-    fontSize: "15px"
-    fontWeight: 600
-    letterSpacing: "-0.01em"
-    fontFeature: "\"tnum\" 1"
-  title:
-    fontFamily: "Manrope, Segoe UI Variable, sans-serif"
-    fontSize: "13px"
-    fontWeight: 600
-    letterSpacing: "-0.01em"
-  body:
-    fontFamily: "Manrope, Segoe UI Variable, sans-serif"
-    fontSize: "11.5px"
-    fontWeight: 500
-    lineHeight: 1.45
-  label:
-    fontFamily: "Manrope, Segoe UI Variable, sans-serif"
-    fontSize: "10.5px"
-    fontWeight: 500
-  status:
-    fontFamily: "Manrope, Segoe UI Variable, sans-serif"
-    fontSize: "9.5px"
-    fontWeight: 600
-    letterSpacing: "0.05em"
-  mono:
-    fontFamily: "JetBrains Mono, Cascadia Mono, monospace"
-    fontSize: "11px"
-    fontWeight: 500
+  figure: { fontFamily: "JetBrains Mono, Cascadia Mono, monospace", fontSize: "22px", fontWeight: 600, fontFeature: "\"tnum\" 1" }
+  percent: { fontFamily: "JetBrains Mono, Cascadia Mono, monospace", fontSize: "15px", fontWeight: 600, fontFeature: "\"tnum\" 1" }
+  title: { fontFamily: "Plus Jakarta Sans, Segoe UI Variable, sans-serif", fontSize: "13px", fontWeight: 600, letterSpacing: "-0.01em" }
+  body: { fontFamily: "Plus Jakarta Sans, Segoe UI Variable, sans-serif", fontSize: "11.5px", fontWeight: 500, lineHeight: 1.45 }
+  label: { fontFamily: "Plus Jakarta Sans, Segoe UI Variable, sans-serif", fontSize: "10.5px", fontWeight: 500 }
+  status: { fontFamily: "Plus Jakarta Sans, Segoe UI Variable, sans-serif", fontSize: "9.5px", fontWeight: 600, letterSpacing: "0.05em" }
 rounded:
   window: "10px"
   card: "14px"
+  dock: "12px"
   control: "9px"
   pill: "999px"
 spacing:
@@ -74,206 +52,76 @@ spacing:
   sm: "8px"
   md: "12px"
   card: "14px"
-components:
-  sheet-card:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.card}"
-    padding: "14px"
-  ink-block:
-    backgroundColor: "{colors.ink-block}"
-    textColor: "{colors.ink-block-text}"
-    typography: "{typography.figure}"
-    rounded: "{rounded.card}"
-    padding: "14px"
-  usage-bar:
-    backgroundColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    height: "4px"
-  usage-rail:
-    backgroundColor: "{colors.rail}"
-    rounded: "{rounded.pill}"
-    height: "4px"
-  segmented-track:
-    backgroundColor: "{colors.rail}"
-    rounded: "{rounded.pill}"
-    padding: "2px"
-  segmented-active:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "3px 10px"
-  nav-active:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.ink-block-text}"
-    rounded: "{rounded.pill}"
-    size: "28px"
-  button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.ink-block-text}"
-    rounded: "{rounded.pill}"
-    padding: "6px 12px"
-  button-quiet:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "6px 12px"
-  window-button:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink-secondary}"
-    rounded: "{rounded.control}"
-    size: "28px"
 ---
 
-# Design System: QuotaPulse
+# Design System: LumeQuota
 
 ## Overview
 
-**Creative North Star: "Tinta sobre papel"**
+LumeQuota belongs to the Lume family (LumeNotes, Lume Pad). Two themes share one layout and one accent: **Tactile Workspace** (light, soft stone and warm white cards) and **Bento Studio** (dark, deep graphite and slate cards). The setting offers Light, Dark and System.
 
-QuotaPulse reads like a well-set printed report that happens to update itself. The ground is warm paper, cards are crisp white sheets with a hairline edge, and the one figure that matters most right now is printed in a solid ink block. Everything else is black ink at three strengths. Numbers are set in tabular figures and aligned like a ledger; progress is a thin ink line on a soft rail; filters are pills you can feel the edge of.
+It is a tray widget first: everything reads at 360 px wide, and a wider window gains columns, not bigger type. No glass, glow or gradient, and never a bar or percentage without a real figure behind it.
 
-The register is editorial, clean, tactile and high-contrast: no glass, no glow, no gradient, no tinted blue-grey. Colour is almost absent, so when ochre or red appears on a bar it is unmistakably a warning. Dark mode is the same report printed in chalk on charcoal: neutral, never blue, never neon.
-
-Density is that of a tray widget. Everything must read at 360 px wide; a wider window gains columns, not bigger type.
-
-Confirmed rejections: generic AI-dashboard looks (gradients, glows, frosted glass, oversized diffuse shadows, blue-tinted greys), fake 0 % bars or percentages when no real figure exists, and decoration that carries no information.
-
-**Key Characteristics:**
-- Warm paper ground, white sheet cards, 1 px hairlines, almost no shadow.
-- One ink block per view for the headline figure.
-- Ink is the only colour for data; ochre and red only for threshold warnings, green only for the LIVE dot.
-- 4 px progress lines with right-aligned tabular percentages.
-- Segmented pills with a high-contrast active state.
-- One custom 1.5 px stroke icon set and geometric provider monograms.
+Tokens live in `src/styles/design-system.css` as `--qp-*` variables (the prefix predates the name).
 
 ## Colors
 
-A three-strength ink on warm paper (light) or chalk on charcoal (dark), with three small status accents.
-
-### Neutral (light)
-- **Paper** (`paper` #F4F3EF): the window ground. `paper-soft` (#FAF9F6) for rows and insets inside sheets.
-- **Sheet** (`sheet` #FFFFFF): cards, panels, popovers, the active segment of a segmented control.
-- **Rail** (`rail` #ECEAE4): progress-bar tracks and segmented-control tracks.
-- **Hairline** (`hairline` #E4E1DA): every 1 px border and divider.
-- **Ink / Ink Secondary / Ink Muted** (#111111 / #4A4843 / #6F6C64): primary text and data fills; plan labels and descriptions; sub-lines, axis labels and countdown captions. Ink Muted is the lightest text allowed (≥ 4.5:1 on Sheet).
-
-### Neutral (dark)
-- **Charcoal** (#141413) ground, **Charcoal Sheet** (#1C1C1A) cards, **Charcoal Raised** (#252523) rows, **Charcoal Rail** (#2E2D2A) tracks and hairlines, **Charcoal Active** (#3A3936) the active chip of a segmented control (it must stand out from the rail).
-- **Chalk / Chalk Secondary / Chalk Muted** (#EDEBE6 / #B5B2AA / #8A877F): the three text strengths and the data fill.
-
-### Ink Block
-- **Ink Block** (#111111, text #F4F3EF, muted #A9A69E). In dark mode it inverts to Chalk (#EDEBE6) with Charcoal text, so it stays the highest-contrast object on screen in both themes.
-
-### Status
-- **Live Green** (`live-green` #23784A / dark #5CC28A): only the LIVE dot and label, and the small "en vivo" chip inside the ink block.
-- **Warn Ochre** (`warn-ochre` #A15C00 / dark #E0A040): bar fill at 70–89 %, local/fallback status labels, the left rule of advisory hints.
-- **Danger Red** (`danger-red` #B42318 / dark #F07164): bar fill at ≥ 90 %, errors, close-button hover.
-- **Estimate Grey** (`estimate-grey` #A8A59D): the fill of an estimated bar (Cursor), always with a `~` before the number.
+- **Accent** #3DDC84: the active dock item, the selected range, switches that are on, progress fills and live dots. Text and icons on it are always On Accent #0F291E.
+- **Accent as text**: #14703F in light (the accent itself is unreadable on a light card), #3DDC84 in dark. Thin chart lines use #1F9D5A in light.
+- **Warn / Danger**: a bar turns ochre from 70 % and red from 90 %. In light, ochre has a darker tone for text (#945400) and a brighter one for bars and dots (#D98E24).
+- **Estimate** grey: estimated bars (Cursor), always with `~` before the number.
+- **Notice**: the amber box for a provider with no session. Dashed border in light, solid in dark, with a neutral high-contrast button.
 
 ### Named Rules
-**The Ink Is Data Rule.** Below 70 % a bar is plain ink. Colour on a bar means a threshold was crossed and nothing else; providers are never colour-coded.
+**The One Headline Rule.** At most one headline card per view, with the live window closest to its limit. With no live figure it says so in words.
 
-**The One Block Rule.** At most one ink block per view. It holds the single most important real figure (the live window closest to its limit). With no live figure it holds a plain-language status, never a placeholder number.
-
-**The Estimate Wears Grey Rule.** An approximate figure is shown with a `~` prefix and an Estimate Grey fill, never ink and never a status colour.
+**The Accent Is Status Rule.** Green means active or live. Providers are never colour-coded.
 
 ## Typography
 
-**Font:** Manrope (bundled, with Segoe UI Variable, sans-serif). **Mono:** JetBrains Mono for paths, commands and identifiers only.
+**Interface:** Plus Jakarta Sans. **Figures and code:** JetBrains Mono with `tabular-nums`. Both are variable fonts bundled in `public/fonts/` (SIL OFL); nothing is fetched at run time.
 
-**Character:** a single clean geometric sans set small and tight, with numbers as the only large type, like figures in a printed report.
-
-### Hierarchy
-- **Figure** (600, 22 px, −0.02em, tabular): the headline number inside the ink block. The only text above 15 px.
-- **Percent** (600, 15 px, tabular): the percentage on each provider card, right-aligned.
-- **Title** (600, 13 px): provider names, section titles, page titles.
-- **Body** (500, 11.5 px, 1.45): descriptions, notes, hints, settings text.
-- **Label** (500, 10.5 px): field labels, metric captions, pills, segmented options.
-- **Status** (600, 9.5 px, 0.05em, uppercase): LIVE / ACTIVE / LOCAL labels beside their dot.
-
-### Named Rules
-**The Tabular Truth Rule.** Every number that can change (percent, tokens, cost, countdown, reset time) uses `font-variant-numeric: tabular-nums` so nothing jitters on update.
-
-**The Figures Speak Rule.** Size is reserved for numbers. Words never go above 13 px; hierarchy among words comes from weight and ink strength.
+Figures inside a sentence ("Se reinicia en 3d 0h") and backticked commands go through `components/text/Figures.tsx`, which sets only those parts in mono. Nothing but figures goes above 13 px.
 
 ## Layout
 
-A single vertical column inside a resizable window (minimum 360 × 420 px). Top to bottom: header bar (brand mark, quick actions, window controls), navigation pills, the ink block, then sheet cards. Window gutter 12 px at 360 px, 16 px from 640 px; card padding 14 px; gap between cards 10 px.
+A single vertical column inside a resizable window (minimum 360 × 420 px). Top to bottom: header bar (brand mark, quick actions, window controls), the dock, the range selector, the headline card, then provider cards. Window gutter 12 px at 360 px, 16 px from 640 px; card padding 14 px; gap between cards 10 px.
 
 Responsive behaviour adds columns, not size: 1 column below 640 px, 2 from 640 px, 4 from 1320 px. Settings and Compare go to two columns from 900 px.
 
 **360 px rules:** no horizontal overflow, ever (`min-width: 0` on every flex/grid child that holds text). Long labels truncate with an ellipsis and a `title` tooltip, never by clipping mid-glyph. Numbers never wrap or truncate: the label beside them gives way first. Segmented controls that do not fit scroll horizontally inside their own track, never the page.
 
-**Widget mode:** a fixed 360 × 274 window made of a compact ink block (most constrained live figure, no caption row) and one sheet listing a row per provider: monogram, name, 4 px bar, window code (5H, DÍA, MES) and percentage. The same honesty applies: a provider without a live figure shows its status word instead of a bar. Everything fits without scrolling.
+**Widget mode:** a fixed 360 × 274 window made of a compact headline card (most constrained live figure, no caption row) and one card listing a row per provider: icon, name, 4 px bar, window code (5H, DÍA, MES) and percentage. The same honesty applies: a provider without a live figure shows its status word instead of a bar. Everything fits without scrolling.
 
 **Compare at tray width:** below 480 px the provider gauge is hidden so figures never truncate. Gauges draw no ring at all when there is no real figure.
 
-## Elevation & Depth
+## Elevation & Shapes
 
-Flat by default. Separation comes from the paper/sheet value step and a 1 px hairline. A single faint shadow (`0 1px 2px rgb(17 17 17 / 0.04)`) lifts sheets in light mode only; dark mode uses the hairline alone. No blur, no backdrop-filter, no inner highlights. The OS window stays transparent in `tauri.conf.json`, but the app paints a solid Paper/Charcoal ground across the whole window.
+Flat by default: a value step plus a 1 px hairline. Light cards add `0 1px 2px rgb(31 41 51 / 0.05)`; dark uses the hairline alone. The OS window is transparent and the page paints a solid ground across it.
 
-### Named Rules
-**The Flat Sheet Rule.** If a surface needs a shadow larger than 2 px to be seen, the value step is wrong; fix the colour, not the shadow.
-
-## Shapes
-
-The window itself is a 10 px sheet (the Windows 11 corner). Cards and panels 14 px radius; controls (inputs, settings rows, window buttons, hint boxes) 9 px; pills, segmented controls, buttons, chips, status dots, bars and rails are fully rounded. Borders are always 1 px.
+Window 10 px, cards 14 px, dock 12 px, controls and notices 9 px; pills, chips, bars and dots fully rounded.
 
 ## Iconography
 
-- **Interface icons:** one custom SVG set on a 16 px grid, 1.5 px stroke, round caps and joins, `currentColor`, no fills except tiny dots. Rendered at 14–16 px. No icon library.
-- **Provider monograms:** geometric, single-colour SVG marks on a 20 px grid, drawn in `currentColor` so they follow ink/chalk. They identify the provider by shape alone and are legible at 16 px and 20 px. They are QuotaPulse's own drawings, not the providers' logos.
-- **Tray monograms:** the Windows tray badges (`public/providers/*.png`, embedded by `src-tauri/src/tray_badges.rs`) use a simplified variant at 16 px: a chalk glyph on an ink disc, legible on light and dark taskbars. Claude is the six-spoke spark without its ring, ChatGPT is the bare `>_` prompt, and Gemini and Cursor are the same glyphs, enlarged. They are rasterized from SVG with `npx tauri icon <svg> -o <dir> -p 128`.
-- **App mark:** an ink rounded square with a chalk gauge: a faint semicircular track, a solid arc for the used part and a pivot dot. Built as SVG (`public/quotapulse-mark.svg`), it is the source for the Tauri icon set.
+- **App logo:** `docs/brand/LumeQuota.png`. Its slate half disappears on dark, so in the dark header, the tray and the app icon it sits on a light tile (#FAF9F5). Never redraw or recolour it.
+- **Provider logos:** the official files in `src/assets/providers/` (see its README), always in a square slot, centred, `object-fit: contain`. A provider without a file keeps its earlier line icon.
+- **Tray badges:** `public/providers/*.png`, embedded by `src-tauri/src/tray_badges.rs`.
+- **Interface icons:** one custom SVG set on a 16 px grid, 1.5 px stroke, `currentColor`. No icon library.
 
 ## Components
 
-### Ink Block (signature)
-Solid ink sheet, 14 px radius, 14 px padding. Caption (label, Ink Block Muted), provider monogram + name, the Figure (e.g. `86 %`), the window name and reset time in tabular figures, and a 4 px chalk bar on a translucent rail. With no live figure: the caption plus one sentence (e.g. "Ninguna cuota en vivo ahora · 2 proveedores con datos locales").
+- **Dock:** one segmented bar (12 px radius, card surface, hairline). The active item is an accent pill. Provider icons carry a health dot.
+- **Range selector:** a compact floating pill, right-aligned with the cards; the selected range is filled with the accent.
+- **Headline card:** caption and EN VIVO pill, provider and figure, 6 px bar, window name and reset time.
+- **Provider card:** icon, name and percentage, plan on the right; window and reset; 5 px bar; status dot and label at the bottom. With no real figure, a one-line note replaces the bar.
+- **Notice + action:** amber box with a neutral pill button.
+- **Buttons:** primary is dark slate in light and near-white in dark; quiet is a card-coloured pill with a hairline.
+- **Floating capsule:** a graphite pill in both themes, 34 px tall: one icon per provider with a status dot, and a 2 px bar only when there is a real figure.
 
-### Floating Capsule
-A separate borderless, always-on-top window near the top of the screen (top-centre by default, draggable, position remembered). It is an ink pill in both themes, 34 px tall, sized to its content: one 16 px chalk monogram per provider that has a snapshot (plus LiteLLM while its proxy is up), each with a 6 px status dot at its corner (Live Green, Warn Ochre, Danger Red in their light-on-ink variants; ACTIVE hollow). A 2 px bar sits under a monogram only when that provider has a real figure (ink, ochre or red by threshold; Estimate Grey for estimates). A chevron reveals tabular percentages inline. Clicking shows or hides the main window. While it is on, the main window has no taskbar button and the tray is the single app icon.
+## Don'ts
 
-### Provider Card
-White sheet, hairline, 14 px radius, 14 px padding. Row 1: monogram (20 px), name (Title), percent right-aligned (Percent). Row 2: plan label and window name (Body, Ink Secondary). Row 3: 4 px bar. Row 4: status dot + status label on the left, reset countdown right (tabular). No real figure: rows 1, 2 and 4 stay; row 3 becomes a one-line note; no percent is shown.
-
-### Usage Bar
-4 px rail (Rail / Charcoal Rail), fully rounded fill: Ink below 70 %, Warn Ochre 70–89 %, Danger Red ≥ 90 %, Estimate Grey for estimates. The percentage sits right-aligned on the same row or above, never inside the bar.
-
-### Segmented Pills
-Rail-coloured track with 2 px inset; the active option is a Sheet chip (Charcoal Active in dark) with ink text and a hairline; inactive options are Ink Secondary. Used for periods (7d / 30d / 90d / Personalizado), Gemini source, chart modes and theme.
-
-### Navigation
-Icon pills in a row. Active page: solid ink pill with chalk icon (inverted in dark mode). Inactive: Ink Secondary icon, hover shows a Rail background. Provider monograms on the right carry a 6 px health dot.
-
-### Status Label
-6 px dot + uppercase Status text. LIVE in Live Green; ACTIVE in Ink with a hollow dot; LOCAL / fallback in Warn Ochre; errors and expired auth in Danger Red.
-
-### Hint Box + Action
-Paper Soft background, 2 px left rule in Warn Ochre (Danger Red for errors), 9 px radius, Body text. Fix-it action is a primary ink pill button inside.
-
-### Buttons
-- **Primary:** ink pill, chalk text, 600 weight; hover darkens to #000 (dark mode: chalk pill lightens to #fff).
-- **Quiet:** sheet pill with hairline border, ink text; hover fills Rail.
-- **Window buttons:** 28 px, transparent, Ink Secondary icon; hover fills Rail; close hover fills Danger Red with white glyph.
-
-### Settings Sections & Rows
-Each section is a sheet card with an icon + Title header. Rows are Paper Soft insets (9 px) with Body text left and the control right. Toggles are ink pills (on) on a Rail track (off).
-
-## Do's and Don'ts
-
-### Do:
-- **Do** keep data in ink; let ochre and red appear only when a threshold is crossed.
-- **Do** put the single most important live figure in the one ink block.
-- **Do** use tabular figures for every changing number and right-align percentages.
-- **Do** design at 360 px first, truncating labels before numbers.
-- **Do** draw every icon from the custom 1.5 px set and every provider with its monogram.
-
-### Don't:
-- **Don't** show a bar, a 0 % or a computed percentage when no real figure exists; write a plain-language note instead.
-- **Don't** use gradients, glows, neon, glass, backdrop blur or shadows larger than 2 px.
-- **Don't** use blue-tinted greys anywhere; every neutral is warm (light) or neutral charcoal (dark).
-- **Don't** colour-code providers or put more than one ink block in a view.
-- **Don't** import an icon library or use the providers' official logos inside the interface.
+- **Don't** show a bar, a 0 % or a computed percentage when no real figure exists.
+- **Don't** write accent-coloured text on a light surface, or white text on the accent.
+- **Don't** use gradients, glows, glass or shadows larger than 2 px on cards.
+- **Don't** colour-code providers.
 - **Don't** let any element cause horizontal page scroll at 360 px.

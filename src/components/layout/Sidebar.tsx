@@ -62,8 +62,8 @@ const NavBar = ({ activePage, onNavigate, onRefresh, refreshBusy, onWidget }: Na
       {/* Row 1: brand + actions + window controls */}
       <div className="nav-header" data-tauri-drag-region>
         <div className="nav-header-left" data-tauri-drag-region>
-          <img src="/quotapulse-mark.svg" alt="QuotaPulse" className="nav-logo" />
-          <span className="nav-title" data-tauri-drag-region>QuotaPulse</span>
+          <img src="/lumequota-mark.png" alt="LumeQuota" className="nav-logo" />
+          <span className="nav-title" data-tauri-drag-region>LumeQuota</span>
           {litellm && (
             <span
               className={`nav-litellm ${litellm.up ? 'is-up' : ''}`}
@@ -77,7 +77,7 @@ const NavBar = ({ activePage, onNavigate, onRefresh, refreshBusy, onWidget }: Na
                   : 'LiteLLM Proxy no está en ejecución (se inicia en segundo plano si está disponible)'
               }
             >
-              <span className="nav-source-dot" style={{ background: litellm.up ? SOURCE_COLORS.live : SOURCE_COLORS.off }} />
+              <span className="nav-source-dot" style={{ background: litellm.up ? 'var(--qp-live-dot)' : SOURCE_COLORS.off }} />
               LiteLLM
             </span>
           )}
@@ -175,7 +175,7 @@ const NavBar = ({ activePage, onNavigate, onRefresh, refreshBusy, onWidget }: Na
                     <span>AG</span>
                     <span
                       className="nav-source-dot"
-                      style={{ background: SOURCE_COLORS[antigravitySource.state] }}
+                      style={{ background: antigravitySource.state === 'live' ? 'var(--qp-live-dot)' : SOURCE_COLORS[antigravitySource.state] }}
                     />
                   </button>
                 )}

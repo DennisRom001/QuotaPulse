@@ -16,13 +16,13 @@
     var wrap = document.createElement("div");
     wrap.setAttribute(
       "style",
-      "font-family:ui-monospace,Menlo,monospace;background:#0b1620;" +
+      "font-family:ui-monospace,Menlo,monospace;background:#121417;" +
         "color:#e7f1f8;height:100%;width:100%;box-sizing:border-box;" +
         "padding:20px;overflow:auto"
     );
     var head = document.createElement("div");
     head.setAttribute("style", "color:#ff8a8a;font-weight:600;margin-bottom:8px");
-    head.textContent = "QuotaPulse failed to start";
+    head.textContent = "LumeQuota failed to start";
     var detail = document.createElement("div");
     detail.setAttribute(
       "style",

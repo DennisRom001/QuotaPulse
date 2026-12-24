@@ -4,7 +4,7 @@
 //! While the capsule is on (the default):
 //! * the main window has no taskbar button and starts hidden; a click on the
 //!   capsule shows / hides it;
-//! * the tray collapses to the single QuotaPulse icon (no per-provider
+//! * the tray collapses to the single LumeQuota icon (no per-provider
 //!   badges), which stays as the control and fallback (menu, show / hide).
 //!
 //! The capsule only *reads* what the backend already has: it renders the same
@@ -164,7 +164,7 @@ fn create_window(app: &AppHandle) -> tauri::Result<()> {
     // Same bundle as the main window; the frontend renders the capsule view
     // when its window label is `capsule`.
     let builder = WebviewWindowBuilder::new(app, LABEL, WebviewUrl::App("index.html".into()))
-        .title("QuotaPulse")
+        .title("LumeQuota")
         .inner_size(DEFAULT_SIZE.0, DEFAULT_SIZE.1)
         .decorations(false)
         .shadow(false)

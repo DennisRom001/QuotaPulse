@@ -20,6 +20,8 @@ import { displayWindows } from '@/utils/usageWindows';
 import { useUsageStore } from '@/stores/usageStore';
 import { formatWindowPercent } from '@/utils/percent';
 import { useSettingsStore } from '@/stores/settingsStore';
+import Figures from '@/components/text/Figures';
+import { withAppName } from '@/constants/appMeta';
 import { SOURCE_COLORS, selectedSource, switchableSources } from '@/utils/sources';
 
 const providerMeta: Record<ProviderId, { label: string; tint: 'claude' | 'codex' | 'antigravity' | 'cursor'; account: string }> = {
@@ -74,13 +76,13 @@ const usageLine = (primary?: UsageWindow, secondary?: UsageWindow): string => {
   return main;
 };
 
-/** Ink Is Data: plain ink below 70 %, ochre / red only past a threshold, grey for estimates. */
+/** Lume green below 70 %, ochre / red only past a threshold, grey for estimates. */
 export const barColor = (window?: UsageWindow) => {
   if (!window || window.accuracy === 'approximate') return 'var(--qp-estimate)';
   const pct = clampPct(window.utilization);
   if (pct >= 90) return 'var(--qp-danger)';
-  if (pct >= 70) return 'var(--qp-warn)';
-  return 'var(--qp-ink)';
+  if (pct >= 70) return 'var(--qp-warn-fill)';
+  return 'var(--qp-fill)';
 };
 
 /** Re-render every 30s so "Resets in" stays current. */
@@ -142,6 +144,8 @@ const OverviewCard = ({ provider, snapshot, status, onClick }: OverviewCardProps
   const access = view
     ? { ...baseAccess, label: view.badge, color: SOURCE_COLORS[view.state], detail: view.plan?.note || baseAccess.detail }
     : baseAccess;
+  // Dots use the bright tones; their labels a darker one that reads as text.
+  const dotColor = access.color === SOURCE_COLORS.live ? 'var(--qp-live-dot)' : access.color === 'var(--qp-warn)' ? 'var(--qp-warn-fill)' : access.color;
   const planInfo = view ? view.plan ?? undefined : snapshot?.plan;
   const plan = planInfo?.tier || meta.account;
 
@@ -192,13 +196,13 @@ const OverviewCard = ({ provider, snapshot, status, onClick }: OverviewCardProps
         <span className="qp-pcard-plan" title={planInfo?.note ?? plan}>{plan}</span>
 
         <span className={`qp-pcard-sub ${primary ? '' : 'is-note'}`}>
-          {primary ? usageLine(primary, secondary) : planInfo?.note || (access.health === 'error' ? 'No disponible' : 'Esperando datos')}
+          {primary ? <Figures>{usageLine(primary, secondary)}</Figures> : planInfo?.note || (access.health === 'error' ? 'No disponible' : 'Esperando datos')}
         </span>
         {showNote && (
           <span className="qp-pcard-note" title={primary?.note ?? undefined}>{planInfo?.note}</span>
         )}
         {timing && (
-          <span className={`qp-pcard-reset ${timing.warn ? 'is-warn' : ''}`}>{timing.text}</span>
+          <span className={`qp-pcard-reset ${timing.warn ? 'is-warn' : ''}`}><Figures>{timing.text}</Figures></span>
         )}
 
         {primary && (
@@ -218,7 +222,7 @@ const OverviewCard = ({ provider, snapshot, status, onClick }: OverviewCardProps
 
       {hint && (
         <span className="qp-pcard-hint" role="note">
-          {hint}
+          <Figures prose>{withAppName(hint)}</Figures>
           {/* Only when the CLI has no live session (the hint comes from the backend). */}
           {provider === 'claude' && snapshot?.hint && snapshot.source === 'local_log' && (
             <LoginButton label="Iniciar sesión en Claude" onOpen={() => setLoginOpen('claude')} />
@@ -235,7 +239,7 @@ const OverviewCard = ({ provider, snapshot, status, onClick }: OverviewCardProps
         <span className="qp-status" style={{ color: access.color }} title={access.label}>
           <span
             className={`qp-status-dot ${access.color === ACTIVE_COLOR ? 'is-hollow' : ''}`}
-            style={{ background: access.color === ACTIVE_COLOR ? 'transparent' : access.color, borderColor: access.color }}
+            style={{ background: access.color === ACTIVE_COLOR ? 'transparent' : dotColor, borderColor: dotColor }}
           />
           {access.label}
         </span>
@@ -256,7 +260,7 @@ const OverviewCard = ({ provider, snapshot, status, onClick }: OverviewCardProps
                   onKeyDown={(event) => event.stopPropagation()}
                   title={source.id === 'auto' ? 'Mejor fuente disponible' : `${source.label}: ${'badge' in source ? source.badge : ''}`}
                 >
-                  {source.state && <span className="qp-source-dot" style={{ background: SOURCE_COLORS[source.state] }} />}
+                  {source.state && <span className="qp-source-dot" style={{ background: source.state === 'live' ? 'var(--qp-live-dot)' : SOURCE_COLORS[source.state] }} />}
                   {source.label}
                 </button>
               );

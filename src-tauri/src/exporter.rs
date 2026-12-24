@@ -155,7 +155,7 @@ pub fn render_html(report: &UsageReport) -> String {
     out.push_str("<!DOCTYPE html>\n");
     out.push_str("<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n");
     out.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
-    out.push_str("<title>QuotaPulse Usage Report</title>\n");
+    out.push_str("<title>LumeQuota Usage Report</title>\n");
     out.push_str("<style>\n");
     out.push_str("body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:2rem;color:#1a1a1a;background:#fafafa;}\n");
     out.push_str("h1{font-size:1.5rem;margin-bottom:0;}\n");
@@ -180,7 +180,7 @@ pub fn render_html(report: &UsageReport) -> String {
     out.push_str(".foot{color:#888;font-size:.8rem;margin-top:2rem;}\n");
     out.push_str("</style>\n</head>\n<body>\n");
 
-    out.push_str("<h1>QuotaPulse Usage Report</h1>\n");
+    out.push_str("<h1>LumeQuota Usage Report</h1>\n");
     out.push_str(&format!(
         "<p class=\"meta\">Generated {generated_at} over the last {report_days} day(s).</p>\n"
     ));

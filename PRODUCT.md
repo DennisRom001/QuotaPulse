@@ -14,12 +14,12 @@ Developers in general — public, open-source tool — who work on Windows with 
 
 ## Product Purpose
 
-QuotaPulse shows, in one small always-available window and in the Windows tray, the live quota and usage of every AI provider the developer already uses. Success means the developer never has to open a provider dashboard to know where they stand, is warned before a limit is reached, and can look back at tokens and cost over time.
+LumeQuota shows, in one small always-available window and in the Windows tray, the live quota and usage of every AI provider the developer already uses. Success means the developer never has to open a provider dashboard to know where they stand, is warned before a limit is reached, and can look back at tokens and cost over time.
 
 ## Positioning
 
 - **Everything at a glance:** all providers' quotas together, always visible from the tray, updated in real time.
-- **Local and private:** no QuotaPulse account, server or telemetry. It reuses the sessions the developer's CLIs already have on the machine and talks directly to each provider's official API (exact HTTPS host allowlist).
+- **Local and private:** no LumeQuota account, server or telemetry. It reuses the sessions the developer's CLIs already have on the machine and talks directly to each provider's official API (exact HTTPS host allowlist).
 - **Warnings before the limit:** notifications on threshold crossings and a forecast of when a quota will run out.
 - **History and cost:** tokens, estimated cost, projects and sessions kept locally for up to 90 days, beyond what each provider's dashboard shows.
 
@@ -41,8 +41,8 @@ QuotaPulse shows, in one small always-available window and in the Windows tray, 
 
 ## Brand Commitments
 
-- Name: **QuotaPulse**. App icon: `public/quotapulse-mark.svg` (source; `public/quotapulse-icon.png` is its 256 px raster for the tray and README, and `src-tauri/icons/` is generated from it with `npx tauri icon`). Author: Dennis Romero (GitHub DennisRom001). License: MIT.
-- Provider names and logos (Claude, ChatGPT, Gemini, Cursor, LiteLLM) are third-party marks shown only to identify each provider (`public/providers/`).
+- Name: **LumeQuota** (called QuotaPulse up to v1.5.2; the repository, bundle identifier, executable and data folders keep that name). Logo: `docs/brand/LumeQuota.png`; `public/lumequota-mark.png` is its header version and `docs/brand/app-icon.png` the same logo on a light tile, source of `public/lumequota-icon.png` (tray, README) and of `src-tauri/icons/` (`npx tauri icon`). Author: Dennis Romero (GitHub DennisRom001). License: MIT.
+- Provider names and logos (Claude, ChatGPT, Gemini, Cursor, LiteLLM) are third-party marks shown only to identify each provider (`src/assets/providers/`; tray badges in `public/providers/`).
 - Voice: plain, direct Spanish; states facts and next steps (what happened, what to do), without hype.
 
 ## Evidence on Hand

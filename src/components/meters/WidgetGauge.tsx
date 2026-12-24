@@ -23,8 +23,8 @@ const INNER_STROKE = 2.4;
 /** Usage colour shared by gauges and percentages (tokens in design-system.css). */
 export const arcColor = (pct: number) => {
   if (pct >= 90) return 'var(--qp-danger)';
-  if (pct >= 70) return 'var(--qp-warn)';
-  return 'var(--qp-ink)';
+  if (pct >= 70) return 'var(--qp-warn-fill)';
+  return 'var(--qp-fill)';
 };
 
 const Ring = ({ r, stroke, pct, estimate }: { r: number; stroke: number; pct?: number; estimate?: boolean }) => {

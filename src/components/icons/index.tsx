@@ -1,7 +1,7 @@
 import { ReactElement, ReactNode, SVGProps } from 'react';
 
 /*
- * QuotaPulse interface icons (DESIGN.md → Iconography).
+ * LumeQuota interface icons (DESIGN.md → Iconography).
  * One hand-drawn set on a 16 px grid: 1.5 px stroke, round caps and joins,
  * currentColor, no fills except tiny dots. Replaces lucide-react.
  *

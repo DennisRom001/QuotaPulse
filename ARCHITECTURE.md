@@ -1,6 +1,6 @@
-# Arquitectura de QuotaPulse
+# Arquitectura de LumeQuota
 
-QuotaPulse es una app Tauri 2: un backend en Rust (`src-tauri/src`) que obtiene y guarda los datos,
+LumeQuota es una app Tauri 2: un backend en Rust (`src-tauri/src`) que obtiene y guarda los datos,
 y un frontend React + TypeScript (`src/`) que solo los muestra. El frontend nunca habla con los
 proveedores; usa comandos Tauri (`invoke`) y el evento `usage-updated`.
 

@@ -1,3 +1,5 @@
+import { percentTextColor } from '@/utils/percent';
+
 type UsageBarProps = {
   pct: number;
   label?: string;
@@ -12,13 +14,7 @@ const barClass = (pct: number) => {
   return 'bar-green';
 };
 
-// Ink below 70 %; ochre / red only once a threshold is crossed.
-const pctColor = (pct: number) => {
-  if (pct >= 90) return 'var(--qp-danger)';
-  if (pct >= 70) return 'var(--qp-warn)';
-  return 'var(--qp-ink)';
-};
-
+// Accent below 70 %; ochre / red only once a threshold is crossed.
 const UsageBar = ({ pct, label, showPct = true, estimate = false }: UsageBarProps) => {
   const clamped = Math.max(0, Math.min(100, pct));
   return (
@@ -31,7 +27,7 @@ const UsageBar = ({ pct, label, showPct = true, estimate = false }: UsageBarProp
         />
       </div>
       {showPct && (
-        <span className="usage-bar-pct" style={{ color: estimate ? 'var(--qp-text)' : pctColor(clamped) }}>
+        <span className="usage-bar-pct" style={{ color: estimate ? 'var(--qp-text)' : percentTextColor(clamped) }}>
           {estimate ? '~' : ''}{clamped.toFixed(0)}%
         </span>
       )}

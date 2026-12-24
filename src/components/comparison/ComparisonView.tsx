@@ -1,23 +1,23 @@
 import { useEffect } from 'react';
 import ProviderLogo from '@/components/providers/ProviderLogo';
-import WidgetGauge, { arcColor } from '@/components/meters/WidgetGauge';
+import WidgetGauge from '@/components/meters/WidgetGauge';
 import LimitEta, { forecastFor } from '@/components/meters/LimitEta';
 import { ModelBreakdownEntry, ProviderId, ProviderStatus, UsageAlert, UsageSnapshot } from '@/types';
 import { useUsageStore } from '@/stores/usageStore';
 import { useBurnRate, BurnReadout } from '@/hooks/useBurnRate';
 import { getProviderAccessState } from '@/utils/providerAccess';
 import { displayWindows } from '@/utils/usageWindows';
-import { formatWindowPercent } from '@/utils/percent';
+import { formatWindowPercent, percentTextColor } from '@/utils/percent';
 import '@/components/comparison/comparison.css';
 import { formatUsd } from '@/utils/format';
 
 const providers: ProviderId[] = ['claude', 'codex', 'antigravity', 'cursor'];
 
 const providerMeta: Record<ProviderId, { label: string; tint: 'claude' | 'codex' | 'antigravity' | 'cursor'; color: string }> = {
-  claude: { label: 'Claude', tint: 'claude', color: 'var(--qp-ink)' },
-  codex: { label: 'ChatGPT', tint: 'codex', color: 'var(--qp-ink)' },
-  antigravity: { label: 'Gemini', tint: 'antigravity', color: 'var(--qp-ink)' },
-  cursor: { label: 'Cursor', tint: 'cursor', color: 'var(--qp-ink)' },
+  claude: { label: 'Claude', tint: 'claude', color: 'var(--qp-chart)' },
+  codex: { label: 'ChatGPT', tint: 'codex', color: 'var(--qp-chart)' },
+  antigravity: { label: 'Gemini', tint: 'antigravity', color: 'var(--qp-chart)' },
+  cursor: { label: 'Cursor', tint: 'cursor', color: 'var(--qp-chart)' },
 };
 
 const severityLabel: Record<UsageAlert['severity'], string> = {
@@ -130,7 +130,7 @@ const ComparisonRow = ({ provider, snapshot, cost, tokens, alerts, status, trend
           <div className="overview-card-window">
             <div className="overview-card-window-head">
               <span className="widget-provider-window-label">{fiveHour ? '5H' : 'AHORA'}</span>
-              <span className="overview-card-pct" style={{ color: headline && headline.accuracy !== 'approximate' ? arcColor(pct) : undefined }}>
+              <span className="overview-card-pct" style={{ color: headline && headline.accuracy !== 'approximate' ? percentTextColor(pct) : undefined }}>
                 {headline ? formatWindowPercent(headline) : '—'}
               </span>
             </div>

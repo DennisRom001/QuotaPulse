@@ -3,7 +3,7 @@ import { History, Refresh } from '@/components/icons';
 import CostTrendChart from '@/components/charts/CostTrendChart';
 import RecentActivitySlides from '@/components/activity/RecentActivitySlides';
 import ProviderLogo from '@/components/providers/ProviderLogo';
-import WidgetGauge, { arcColor } from '@/components/meters/WidgetGauge';
+import WidgetGauge from '@/components/meters/WidgetGauge';
 import ResetCountdown from '@/components/meters/ResetCountdown';
 import LimitEta, { forecastFor } from '@/components/meters/LimitEta';
 import UsageInsights from '@/components/insights/UsageInsights';
@@ -25,13 +25,13 @@ import { getProviderAccessState, providerAccessDotClass } from '@/utils/provider
 import { displayWindows, windowLabel, windowValueLabel } from '@/utils/usageWindows';
 import { buildProjectSummaries } from '@/utils/projectActivity';
 import { formatUsd } from '@/utils/format';
-import { formatWindowPercent } from '@/utils/percent';
+import { formatWindowPercent, percentTextColor } from '@/utils/percent';
 
 const providerMeta: Record<ProviderId, { name: string; tint: 'claude' | 'codex' | 'antigravity' | 'cursor'; color: string; accent: string }> = {
-  claude: { name: 'Claude', tint: 'claude', color: 'var(--qp-ink)', accent: '217 119 87' },
-  codex: { name: 'ChatGPT', tint: 'codex', color: 'var(--qp-ink)', accent: '16 163 127' },
-  antigravity: { name: 'Gemini', tint: 'antigravity', color: 'var(--qp-ink)', accent: '79 107 237' },
-  cursor: { name: 'Cursor', tint: 'cursor', color: 'var(--qp-ink)', accent: '124 140 255' },
+  claude: { name: 'Claude', tint: 'claude', color: 'var(--qp-chart)', accent: '217 119 87' },
+  codex: { name: 'ChatGPT', tint: 'codex', color: 'var(--qp-chart)', accent: '16 163 127' },
+  antigravity: { name: 'Gemini', tint: 'antigravity', color: 'var(--qp-chart)', accent: '79 107 237' },
+  cursor: { name: 'Cursor', tint: 'cursor', color: 'var(--qp-chart)', accent: '124 140 255' },
 };
 
 const severityLabel: Record<UsageAlert['severity'], string> = {
@@ -230,7 +230,7 @@ const ProviderCard = ({
             <div className="pcard-gauge-legends">
               <div className="pcard-window-compact">
                 <span className="pcard-window-label">{windowLabel(primary)}</span>
-                <span className="pcard-window-pct" style={{ color: primary && primary.accuracy !== 'approximate' ? arcColor(primaryPct) : undefined }}>
+                <span className="pcard-window-pct" style={{ color: primary && primary.accuracy !== 'approximate' ? percentTextColor(primaryPct) : undefined }}>
                   {primary ? formatWindowPercent(primary) : '—'}
                 </span>
                 <ResetCountdown resetsAt={primary?.resets_at} className="pcard-reset" />
@@ -239,7 +239,7 @@ const ProviderCard = ({
               {secondary && secondaryPct != null && (
                 <div className="pcard-window-compact">
                   <span className="pcard-window-label">{windowLabel(secondary)}</span>
-                  <span className="pcard-window-pct" style={{ color: arcColor(secondaryPct) }}>
+                  <span className="pcard-window-pct" style={{ color: percentTextColor(secondaryPct) }}>
                     {formatWindowPercent(secondary)}
                   </span>
                   <ResetCountdown resetsAt={secondary?.resets_at} className="pcard-reset" />

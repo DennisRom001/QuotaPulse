@@ -61,7 +61,7 @@ fn format_tray_tooltip(snapshots: &[UsageSnapshot]) -> String {
     }
 
     format!(
-        "QuotaPulse\nClaude: {:.0}%  ChatGPT: {:.0}%\nGemini: {:.0}%  Cursor: {:.0}%",
+        "LumeQuota\nClaude: {:.0}%  ChatGPT: {:.0}%\nGemini: {:.0}%  Cursor: {:.0}%",
         claude, codex, antigravity, cursor
     )
 }
@@ -235,7 +235,7 @@ pub fn sync_provider_badges(app: &AppHandle, badges: &[ProviderBadge], title: Op
     let _ = icon.set_title(title);
     if !badges.is_empty() {
         let lines: Vec<&str> = badges.iter().map(|b| b.tooltip.as_str()).collect();
-        let _ = icon.set_tooltip(Some(format!("QuotaPulse\n{}", lines.join("\n"))));
+        let _ = icon.set_tooltip(Some(format!("LumeQuota\n{}", lines.join("\n"))));
     }
 }
 
@@ -371,7 +371,7 @@ pub fn setup_tray(app: &tauri::App) -> tauri::Result<()> {
     // Sourced from `public/` so the tray icon and the webview favicon are the
     // same single file. There used to be an identical copy at the repo root
     // purely for this `include_bytes!`.
-    let icon_bytes_png: &[u8] = include_bytes!("../../public/quotapulse-icon.png");
+    let icon_bytes_png: &[u8] = include_bytes!("../../public/lumequota-icon.png");
     let img = image::load_from_memory_with_format(icon_bytes_png, image::ImageFormat::Png)
         .map_err(|e| tauri::Error::Io(std::io::Error::other(e)))?
         .to_rgba8();

@@ -18,18 +18,18 @@ function renderFatal(container: HTMLElement, error: unknown): void {
   const wrap = document.createElement("div");
   wrap.setAttribute(
     "style",
-    "font-family:ui-monospace,Menlo,monospace;background:#0b1620;color:#e7f1f8;" +
+    "font-family:ui-monospace,Menlo,monospace;background:#121417;color:#f1f5f9;" +
       "height:100%;width:100%;box-sizing:border-box;padding:20px;overflow:auto",
   );
 
   const head = document.createElement("div");
   head.setAttribute("style", "color:#ff8a8a;font-weight:600;margin-bottom:8px");
-  head.textContent = "QuotaPulse failed to start";
+  head.textContent = "LumeQuota failed to start";
 
   const detail = document.createElement("div");
   detail.setAttribute(
     "style",
-    "color:#9fb3c2;font-size:12px;white-space:pre-wrap;word-break:break-word",
+    "color:#94a3b8;font-size:12px;white-space:pre-wrap;word-break:break-word",
   );
   detail.textContent = message + (stack ? `\n\n${stack}` : "");
 
@@ -53,7 +53,7 @@ const isCapsuleWindow = (): boolean => {
 };
 
 if (!container) {
-  document.body.textContent = "QuotaPulse: #root element missing.";
+  document.body.textContent = "LumeQuota: #root element missing.";
 } else {
   try {
     ReactDOM.createRoot(container).render(

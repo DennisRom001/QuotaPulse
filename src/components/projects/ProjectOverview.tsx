@@ -88,10 +88,10 @@ const commandLabel = (prompt: string) => {
 };
 
 const providerColors: Record<ProviderId, string> = {
-  claude: 'var(--qp-ink)',
-  codex: 'var(--qp-ink)',
-  antigravity: 'var(--qp-ink)',
-  cursor: 'var(--qp-ink)',
+  claude: 'var(--qp-chart)',
+  codex: 'var(--qp-chart)',
+  antigravity: 'var(--qp-chart)',
+  cursor: 'var(--qp-chart)',
 };
 
 const providerAccents: Record<ProviderId, string> = {

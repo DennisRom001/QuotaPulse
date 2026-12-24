@@ -143,8 +143,8 @@ const Capsule = () => {
       className={`qp-capsule ${expanded ? 'is-expanded' : ''}`}
       role="button"
       tabIndex={0}
-      aria-label="QuotaPulse: mostrar u ocultar la ventana principal"
-      title="Clic: mostrar u ocultar QuotaPulse · Arrastra para mover"
+      aria-label="LumeQuota: mostrar u ocultar la ventana principal"
+      title="Clic: mostrar u ocultar LumeQuota · Arrastra para mover"
       onContextMenu={(e) => e.preventDefault()}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {

@@ -175,7 +175,7 @@ pub fn evaluate(app: &AppHandle, snapshots: &[UsageSnapshot]) {
 
                 if let (Some(severity), false) = (fired, snapshot.stale) {
                     pending.push(PendingNotification {
-                        title: format!("QuotaPulse — {name} {}", severity_word(severity)),
+                        title: format!("LumeQuota — {name} {}", severity_word(severity)),
                         body: format!("{label} at {:.0}%", window.utilization),
                     });
                 }
@@ -193,7 +193,7 @@ pub fn evaluate(app: &AppHandle, snapshots: &[UsageSnapshot]) {
                             next.eta_notified = true;
                             let eta = format_eta_minutes(fc.eta_to_full_secs.unwrap_or(0));
                             pending.push(PendingNotification {
-                                title: format!("QuotaPulse — {name} pace warning"),
+                                title: format!("LumeQuota — {name} pace warning"),
                                 body: format!(
                                     "{label} will hit its limit in {eta} at the current pace, before it resets"
                                 ),
@@ -224,7 +224,7 @@ pub fn evaluate(app: &AppHandle, snapshots: &[UsageSnapshot]) {
         if forecast.projected_exceeds_budget && !was {
             pending.push(PendingNotification {
                 title: format!(
-                    "QuotaPulse — {} budget",
+                    "LumeQuota — {} budget",
                     provider_name(budget.provider)
                 ),
                 body: format!(
